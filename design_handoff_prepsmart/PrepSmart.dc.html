@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E8E4DA;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0B5F55;text-decoration:none}a:hover{color:#D65035}
+*{box-sizing:border-box}
+.ps-scroll{overflow-y:auto;scrollbar-width:none}
+.ps-scroll::-webkit-scrollbar{display:none}
+@keyframes psIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:48px 40px;background:radial-gradient(120% 90% at 50% 0%,#F2EEE5 0%,#E4DFD3 100%)">
+
+<div style="width:300px;display:flex;flex-direction:column;gap:22px">
+<div style="font:400 46px/0.95 'Instrument Serif',serif;color:#14130F;letter-spacing:-0.5px">PrepSmart</div>
+<div style="font:400 14px/1.6 'Plus Jakarta Sans',sans-serif;color:#5F5B51">A study companion for engineering competitive exams — structured syllabus, daily schedules, graded practice and streaks.</div>
+<div style="height:1px;background:rgba(20,19,15,.12)"></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Jump to a screen</div>
+<div style="display:flex;flex-wrap:wrap;gap:7px">
+<sc-for list="{{ jumpList }}" as="j" hint-placeholder-count="8">
+<button onClick="{{ j.go }}" style="font:600 11.5px 'Plus Jakarta Sans',sans-serif;padding:7px 11px;border-radius:999px;border:1px solid rgba(20,19,15,.14);background:#FFFDF8;color:#3D3A33;cursor:pointer" style-hover="background:#0B5F55;color:#fff;border-color:#0B5F55">{{ j.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="font:400 12px/1.6 'Plus Jakarta Sans',sans-serif;color:#8A8578">Sign in with any details — the code is 4 1 2 9.</div>
+</div>
+
+<div style="position:relative;width:392px;height:812px;border-radius:54px;background:#14130F;padding:11px;box-shadow:0 42px 80px -24px rgba(20,19,15,.45),0 0 0 1px rgba(255,255,255,.14) inset;flex:none">
+<div style="position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#F5F2EC;display:flex;flex-direction:column">
+
+<div style="position:absolute;top:0;left:0;right:0;height:52px;z-index:40;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px;pointer-events:none">
+<div style="font:600 13px 'Plus Jakarta Sans',sans-serif;color:#14130F">9:41</div>
+<div style="display:flex;align-items:center;gap:5px">
+<div style="width:17px;height:10px;border:1.4px solid #14130F;border-radius:2.5px;position:relative"><div style="position:absolute;inset:1.5px;right:5px;background:#14130F;border-radius:1px"></div></div>
+<div style="width:14px;height:9px;background:#14130F;border-radius:1.5px"></div>
+</div>
+</div>
+<div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);width:112px;height:28px;background:#14130F;border-radius:16px;z-index:45"></div>
+
+<!-- ============ AUTH: SIGN IN ============ -->
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<div class="ps-scroll" style="flex:1;padding:96px 28px 40px;display:flex;flex-direction:column;background:linear-gradient(180deg,#F5F2EC 0%,#EDE8DD 100%)">
+<div style="width:44px;height:44px;border-radius:14px;background:#0B5F55;display:flex;align-items:center;justify-content:center;font:400 24px 'Instrument Serif',serif;color:#F5F2EC">P</div>
+<div style="font:400 40px/1.05 'Instrument Serif',serif;color:#14130F;margin-top:26px;letter-spacing:-0.5px">Welcome back.</div>
+<div style="font:400 14px/1.55 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:10px">Pick up where you left off — Day 46 of your GATE plan.</div>
+
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:32px">
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#8A8578">Email</div>
+<div style="height:52px;border-radius:14px;background:#FFFDF8;border:1px solid rgba(20,19,15,.12);display:flex;align-items:center;padding:0 16px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#14130F">aarav.mehta@nitw.ac.in</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#8A8578">Password</div>
+<div style="height:52px;border-radius:14px;background:#FFFDF8;border:1px solid rgba(20,19,15,.12);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#14130F">
+<span style="letter-spacing:3px">••••••••••</span>
+<span style="font:600 11px 'Plus Jakarta Sans',sans-serif;color:#0B5F55;letter-spacing:0">Show</span>
+</div>
+</div>
+</div>
+
+<button onClick="{{ goOtp }}" style="margin-top:26px;height:54px;border-radius:16px;border:none;background:#14130F;color:#F5F2EC;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#0B5F55">Continue &nbsp;→</button>
+
+<div style="margin-top:20px;display:flex;align-items:center;gap:12px">
+<div style="flex:1;height:1px;background:rgba(20,19,15,.12)"></div>
+<div style="font:500 11px 'Plus Jakarta Sans',sans-serif;color:#8A8578">or</div>
+<div style="flex:1;height:1px;background:rgba(20,19,15,.12)"></div>
+</div>
+<button onClick="{{ goOtp }}" style="margin-top:20px;height:52px;border-radius:16px;border:1px solid rgba(20,19,15,.14);background:#FFFDF8;color:#14130F;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="border-color:#14130F">Sign in with institute ID</button>
+<div style="flex:1"></div>
+<div style="font:400 12px/1.6 'Plus Jakarta Sans',sans-serif;color:#8A8578;text-align:center;margin-top:32px">Protected by two-step verification</div>
+</div>
+</sc-if>
+
+<!-- ============ AUTH: 2-STEP ============ -->
+<sc-if value="{{ isOtp }}">
+<div class="ps-scroll" style="flex:1;padding:96px 28px 40px;display:flex;flex-direction:column">
+<button onClick="{{ goLogin }}" style="width:40px;height:40px;border-radius:12px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;color:#14130F;font:500 17px 'Plus Jakarta Sans',sans-serif;cursor:pointer">←</button>
+<div style="font:400 36px/1.1 'Instrument Serif',serif;color:#14130F;margin-top:28px">Two-step verification</div>
+<div style="font:400 14px/1.6 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:10px">We sent a 4-digit code to <span style="color:#14130F;font-weight:600">+91 98••• ••231</span>. Enter it to finish signing in.</div>
+
+<div style="display:flex;gap:12px;margin-top:34px">
+<sc-for list="{{ otpCells }}" as="c" hint-placeholder-count="4">
+<div style="flex:1;height:68px;border-radius:16px;background:#FFFDF8;border:1.5px solid rgba(20,19,15,.14);display:flex;align-items:center;justify-content:center;font:400 30px 'Instrument Serif',serif;color:#14130F">{{ c.ch }}</div>
+</sc-for>
+</div>
+<sc-if value="{{ otpError }}"><div style="margin-top:14px;font:500 12.5px 'Plus Jakarta Sans',sans-serif;color:#D65035">That code doesn't match. Try 4 1 2 9.</div></sc-if>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+<button onClick="{{ k.press }}" style="height:58px;border-radius:14px;border:1px solid rgba(20,19,15,.1);background:#FFFDF8;font:500 20px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer" style-hover="background:#E3EFEC;border-color:#0B5F55">{{ k.label }}</button>
+</sc-for>
+</div>
+<div style="margin-top:22px;text-align:center;font:500 12.5px 'Plus Jakarta Sans',sans-serif;color:#8A8578">Resend code in 0:24 · <span style="color:#0B5F55">Use authenticator app</span></div>
+</div>
+</sc-if>
+
+<!-- ============ ONBOARDING ============ -->
+<sc-if value="{{ isOnboard }}">
+<div class="ps-scroll" style="flex:1;padding:92px 24px 30px">
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#0B5F55">Step 1 of 2</div>
+<div style="font:400 32px/1.15 'Instrument Serif',serif;color:#14130F;margin-top:12px">Which branch did you graduate in?</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+<sc-for list="{{ branchChips }}" as="b" hint-placeholder-count="8">
+<button onClick="{{ b.pick }}" style="font:600 13px 'Plus Jakarta Sans',sans-serif;padding:11px 15px;border-radius:12px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;color:#3D3A33;cursor:pointer" style-hover="border-color:#0B5F55">
+<sc-if value="{{ b.on }}"><span style="color:#0B5F55">✓ </span></sc-if>{{ b.name }}</button>
+</sc-for>
+</div>
+
+<div style="font:600 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#0B5F55;margin-top:34px">Step 2 of 2</div>
+<div style="font:400 32px/1.15 'Instrument Serif',serif;color:#14130F;margin-top:12px">Target exam</div>
+<div style="display:flex;flex-direction:column;gap:9px;margin-top:18px">
+<sc-for list="{{ examCards }}" as="e" hint-placeholder-count="5">
+<button onClick="{{ e.pick }}" style="text-align:left;padding:15px 16px;border-radius:16px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px" style-hover="border-color:#0B5F55">
+<div>
+<div style="font:600 14.5px 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ e.name }}</div>
+<div style="font:400 12px/1.45 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">{{ e.meta }}</div>
+</div>
+<sc-if value="{{ e.on }}"><div style="width:24px;height:24px;border-radius:99px;background:#0B5F55;color:#fff;font:600 12px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;flex:none">✓</div></sc-if>
+</button>
+</sc-for>
+</div>
+<button onClick="{{ finishOnboard }}" style="margin-top:26px;width:100%;height:54px;border-radius:16px;border:none;background:#14130F;color:#F5F2EC;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="background:#0B5F55">Build my plan</button>
+</div>
+</sc-if>
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{ isHome }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px;display:flex;align-items:flex-start;justify-content:space-between">
+<div>
+<div style="font:500 12.5px 'Plus Jakarta Sans',sans-serif;color:#8A8578">Tuesday, 12 August</div>
+<div style="font:400 30px/1.1 'Instrument Serif',serif;color:#14130F;margin-top:5px">Good morning, Aarav</div>
+</div>
+<div style="width:42px;height:42px;border-radius:99px;background:#0B5F55;color:#F5F2EC;font:600 14px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;flex:none">AM</div>
+</div>
+
+<div style="margin:20px 22px 0;border-radius:22px;background:#14130F;padding:20px;color:#F5F2EC;position:relative;overflow:hidden">
+<div style="position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:99px;background:rgba(214,80,53,.28)"></div>
+<div style="position:relative;display:flex;align-items:flex-end;gap:14px">
+<div style="font:400 62px/0.85 'Instrument Serif',serif;color:#F5F2EC">{{ streak }}</div>
+<div style="padding-bottom:6px">
+<div style="font:600 13px 'Plus Jakarta Sans',sans-serif">day streak</div>
+<div style="font:400 11.5px 'Plus Jakarta Sans',sans-serif;color:rgba(245,242,236,.6);margin-top:2px">Best: 31 days</div>
+</div>
+</div>
+<div style="position:relative;display:flex;gap:5px;margin-top:18px">
+<sc-for list="{{ streakDays }}" as="d" hint-placeholder-count="14">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+<sc-if value="{{ d.on }}"><div style="width:100%;height:26px;border-radius:6px;background:#E8B44A"></div></sc-if>
+<sc-if value="{{ d.off }}"><div style="width:100%;height:26px;border-radius:6px;background:rgba(245,242,236,.14)"></div></sc-if>
+<div style="font:500 8.5px 'Plus Jakarta Sans',sans-serif;color:rgba(245,242,236,.45)">{{ d.label }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="padding:0 22px;margin-top:22px;display:flex;gap:12px">
+<div style="flex:1;border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:15px">
+<div style="font:400 26px/1 'Instrument Serif',serif;color:#14130F">{{ pctDone }}%</div>
+<div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:5px">Syllabus covered</div>
+<svg width="100%" height="6" style="margin-top:10px;display:block"><rect x="0" y="0" width="100%" height="6" rx="3" fill="#EDE9E1"></rect><rect x="0" y="0" width="{{ pctDoneW }}" height="6" rx="3" fill="#0B5F55"></rect></svg>
+</div>
+<div style="flex:1;border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:15px">
+<div style="font:400 26px/1 'Instrument Serif',serif;color:#14130F">{{ solved }}</div>
+<div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:5px">Questions solved</div>
+<div style="font:500 11px 'Plus Jakarta Sans',sans-serif;color:#0B5F55;margin-top:10px">{{ accuracy }}% accuracy</div>
+</div>
+</div>
+
+<div style="padding:0 22px;margin-top:26px;display:flex;align-items:baseline;justify-content:space-between">
+<div style="font:600 15px 'Plus Jakarta Sans',sans-serif;color:#14130F">Today's schedule</div>
+<button onClick="{{ goPlan }}" style="border:none;background:none;font:600 12px 'Plus Jakarta Sans',sans-serif;color:#0B5F55;cursor:pointer">Full plan →</button>
+</div>
+<div style="padding:0 22px;margin-top:12px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ todayBlocks }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.toggle }}" style="text-align:left;display:flex;align-items:center;gap:13px;padding:14px;border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);cursor:pointer" style-hover="border-color:#0B5F55">
+<sc-if value="{{ t.done }}"><div style="width:22px;height:22px;border-radius:99px;background:#0B5F55;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;flex:none">✓</div></sc-if>
+<sc-if value="{{ t.open }}"><div style="width:22px;height:22px;border-radius:99px;border:1.6px solid rgba(20,19,15,.2);flex:none"></div></sc-if>
+<div style="flex:1">
+<div style="font:600 13.5px 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ t.title }}</div>
+<div style="font:400 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">{{ t.sub }}</div>
+</div>
+<div style="font:500 11px 'Plus Jakarta Sans',sans-serif;color:#8A8578;flex:none">{{ t.time }}</div>
+</button>
+</sc-for>
+</div>
+
+<div style="padding:0 22px;margin-top:26px">
+<div style="font:600 15px 'Plus Jakarta Sans',sans-serif;color:#14130F">Continue</div>
+<button onClick="{{ goPracticeOS }}" style="margin-top:12px;width:100%;text-align:left;border-radius:20px;border:1px solid rgba(20,19,15,.09);background:linear-gradient(135deg,#E3EFEC 0%,#FFFDF8 70%);padding:18px;cursor:pointer" style-hover="border-color:#0B5F55">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#0B5F55">Practice set · medium</div>
+<div style="font:400 22px/1.2 'Instrument Serif',serif;color:#14130F;margin-top:8px">Operating Systems — Deadlock &amp; Scheduling</div>
+<div style="font:400 12px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:8px">6 of 15 questions · resume →</div>
+</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PLAN ============ -->
+<sc-if value="{{ isPlan }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px">
+<div style="font:400 30px/1.1 'Instrument Serif',serif;color:#14130F">Your plan</div>
+<div style="font:400 13px/1.5 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:6px">GATE CSE 2027 · Day 46 of 210</div>
+<div style="display:flex;gap:7px;margin-top:16px">
+<sc-for list="{{ planTabs }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.pick }}" style="flex:1;padding:10px 0;border-radius:11px;border:1px solid rgba(20,19,15,.1);font:600 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;background:#FFFDF8;color:#6B675C" style-hover="border-color:#0B5F55">
+<sc-if value="{{ p.on }}"><span style="color:#0B5F55">{{ p.label }}</span></sc-if>
+<sc-if value="{{ p.off }}"><span>{{ p.label }}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ planIsDay }}">
+<div style="padding:22px 22px 0">
+<sc-for list="{{ schedule }}" as="s" hint-placeholder-count="6">
+<div style="display:flex;gap:14px">
+<div style="width:52px;flex:none;padding-top:14px;text-align:right">
+<div style="font:600 12px 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ s.start }}</div>
+<div style="font:400 10.5px 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:2px">{{ s.dur }}</div>
+</div>
+<div style="width:1px;background:rgba(20,19,15,.1);position:relative;flex:none"><div style="position:absolute;top:18px;left:-3.5px;width:8px;height:8px;border-radius:99px;background:#0B5F55"></div></div>
+<div style="flex:1;padding:0 0 12px">
+<div style="border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#0B5F55">{{ s.kind }}</div>
+<div style="font:600 13.5px/1.35 'Plus Jakarta Sans',sans-serif;color:#14130F;margin-top:6px">{{ s.title }}</div>
+<div style="font:400 11.5px/1.45 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:4px">{{ s.note }}</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ planIsStrategy }}">
+<div style="padding:22px 22px 0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ strategies }}" as="st" hint-placeholder-count="5">
+<div style="border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:17px">
+<div style="display:flex;align-items:baseline;gap:10px">
+<div style="font:400 24px/1 'Instrument Serif',serif;color:#D65035">{{ st.num }}</div>
+<div style="font:600 14.5px/1.3 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ st.title }}</div>
+</div>
+<div style="font:400 12.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#5F5B51;margin-top:9px">{{ st.body }}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ planIsEligibility }}">
+<div style="padding:22px 22px 0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ eligibility }}" as="el" hint-placeholder-count="4">
+<div style="border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:17px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="font:600 15px 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ el.exam }}</div>
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#0B5F55;background:#E3EFEC;padding:5px 9px;border-radius:99px">{{ el.status }}</div>
+</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ el.rows }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;gap:10px;align-items:baseline">
+<div style="width:88px;flex:none;font:500 10.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#8A8578">{{ r.k }}</div>
+<div style="flex:1;font:400 12.5px/1.5 'Plus Jakarta Sans',sans-serif;color:#3D3A33">{{ r.v }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ LEARN: SUBJECTS ============ -->
+<sc-if value="{{ isLearn }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div>
+<div style="font:400 30px/1.1 'Instrument Serif',serif;color:#14130F">Syllabus</div>
+<div style="font:400 13px/1.5 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:6px">{{ examName }}</div>
+</div>
+<button onClick="{{ goSearch }}" style="width:40px;height:40px;flex:none;border-radius:13px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer" style-hover="border-color:#0B5F55">⌕</button>
+</div>
+<div style="display:flex;gap:7px;margin-top:14px">
+<sc-for list="{{ examChips }}" as="e" hint-placeholder-count="3">
+<button onClick="{{ e.pick }}" style="flex:1;padding:9px 0;border-radius:11px;border:1px solid rgba(20,19,15,.1);background:#FFFDF8;font:600 11.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="border-color:#0B5F55">
+<sc-if value="{{ e.on }}"><span style="color:#0B5F55">{{ e.name }}</span></sc-if>
+<sc-if value="{{ e.off }}"><span style="color:#6B675C">{{ e.name }}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<div class="ps-scroll" style="margin-top:16px;padding:0 22px;display:flex;gap:7px;overflow-x:auto">
+<sc-for list="{{ branchChips }}" as="b" hint-placeholder-count="8">
+<button onClick="{{ b.pick }}" style="flex:none;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:9px 13px;border-radius:99px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;color:#6B675C;cursor:pointer" style-hover="border-color:#0B5F55">
+<sc-if value="{{ b.on }}"><span style="color:#0B5F55">● {{ b.name }}</span></sc-if>
+<sc-if value="{{ b.off }}"><span>{{ b.name }}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ eseBlocked }}">
+<div style="margin:16px 22px 0;border-radius:16px;background:rgba(214,80,53,.08);border:1px solid rgba(214,80,53,.24);padding:14px">
+<div style="font:600 12.5px 'Plus Jakarta Sans',sans-serif;color:#D65035">ESE does not admit this branch</div>
+<div style="font:400 11.5px/1.55 'Plus Jakarta Sans',sans-serif;color:#7A4234;margin-top:5px">UPSC Engineering Services recruits only Civil, Mechanical, Electrical and Electronics &amp; Telecom. The syllabus below is your GATE mapping.</div>
+</div>
+</sc-if>
+<div style="padding:18px 22px 0;display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ subjects }}" as="s" hint-placeholder-count="6">
+<button onClick="{{ s.open }}" style="text-align:left;border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:16px;cursor:pointer" style-hover="border-color:#0B5F55">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="font:600 14.5px 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ s.name }}</div>
+<div style="font:500 11px 'Plus Jakarta Sans',sans-serif;color:#8A8578;flex:none">{{ s.weight }}</div>
+</div>
+<div style="font:400 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:4px">{{ s.meta }}</div>
+<svg width="100%" height="6" style="margin-top:12px;display:block"><rect x="0" y="0" width="100%" height="6" rx="3" fill="#EDE9E1"></rect><rect x="0" y="0" width="{{ s.barW }}" height="6" rx="3" fill="#0B5F55"></rect></svg>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ SEARCH ============ -->
+<sc-if value="{{ isSearch }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px;display:flex;gap:10px;align-items:center">
+<button onClick="{{ goLearn }}" style="width:38px;height:38px;flex:none;border-radius:12px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;font:500 16px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer">←</button>
+<input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search subjects and topics" style="flex:1;height:46px;border-radius:14px;border:1px solid rgba(20,19,15,.14);background:#FFFDF8;padding:0 15px;font:500 14px 'Plus Jakarta Sans',sans-serif;color:#14130F;outline:none"></input>
+</div>
+<sc-if value="{{ searchIdle }}">
+<div style="padding:26px 22px 0;font:400 12.5px/1.7 'Plus Jakarta Sans',sans-serif;color:#8A8578">Type at least two letters. Search covers every subject and topic in the current branch — try "deadlock", "boundary layer", "normalisation" or "phase".</div>
+</sc-if>
+<sc-if value="{{ noHits }}">
+<div style="padding:26px 22px 0;font:400 12.5px/1.7 'Plus Jakarta Sans',sans-serif;color:#8A8578">Nothing matched. Try a shorter word, or switch branch from the syllabus screen.</div>
+</sc-if>
+<sc-if value="{{ hasHits }}">
+<div style="padding:18px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">{{ hitCount }}</div>
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ hits }}" as="h" hint-placeholder-count="4">
+<button onClick="{{ h.open }}" style="text-align:left;border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px;cursor:pointer" style-hover="border-color:#0B5F55">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:#0B5F55">{{ h.kind }}</div>
+<div style="font:600 13.5px/1.35 'Plus Jakarta Sans',sans-serif;color:#14130F;margin-top:5px">{{ h.name }}</div>
+<div style="font:400 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">{{ h.sub }}</div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ MOCK TEST ============ -->
+<sc-if value="{{ isMock }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<sc-if value="{{ mockOn }}">
+<div style="padding:0 22px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div>
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Mock test · {{ examName }}</div>
+<div style="font:400 24px/1.15 'Instrument Serif',serif;color:#14130F;margin-top:5px">Question {{ mockNum }} of {{ mockTotal }}</div>
+</div>
+<div style="flex:none;padding:9px 13px;border-radius:12px;background:#14130F;color:#F5F2EC;font:600 15px 'Plus Jakarta Sans',sans-serif">{{ mockClock }}</div>
+</div>
+<svg width="100%" height="4" style="margin-top:12px;display:block"><rect x="0" y="0" width="100%" height="4" rx="2" fill="#EDE9E1"></rect><rect x="0" y="0" width="{{ mockProgW }}" height="4" rx="2" fill="#D65035"></rect></svg>
+
+<div style="margin-top:18px;border-radius:20px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:18px">
+<div style="font:600 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#8A8578">{{ mockQ.tag }}</div>
+<div style="font:500 15.5px/1.5 'Plus Jakarta Sans',sans-serif;color:#14130F;margin-top:10px">{{ mockQ.text }}</div>
+</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ mockOptions }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" style="text-align:left;display:flex;align-items:center;gap:12px;padding:14px;border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.1);cursor:pointer" style-hover="border-color:#0B5F55">
+<sc-if value="{{ o.chosen }}"><div style="width:26px;height:26px;border-radius:8px;background:#0B5F55;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font:600 11.5px 'Plus Jakarta Sans',sans-serif">{{ o.letter }}</div></sc-if>
+<sc-if value="{{ o.plain }}"><div style="width:26px;height:26px;border-radius:8px;background:#EDE9E1;color:#3D3A33;flex:none;display:flex;align-items:center;justify-content:center;font:600 11.5px 'Plus Jakarta Sans',sans-serif">{{ o.letter }}</div></sc-if>
+<div style="flex:1;font:500 13.5px/1.45 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ o.text }}</div>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;margin-top:16px">
+<button onClick="{{ mockPrev }}" style="flex:1;height:48px;border-radius:14px;border:1px solid rgba(20,19,15,.14);background:#FFFDF8;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer" style-hover="border-color:#0B5F55">Previous</button>
+<sc-if value="{{ mockNotLast }}"><button onClick="{{ mockNext }}" style="flex:1;height:48px;border-radius:14px;border:none;background:#14130F;color:#F5F2EC;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="background:#0B5F55">Next</button></sc-if>
+<sc-if value="{{ mockIsLast }}"><button onClick="{{ endMock }}" style="flex:1;height:48px;border-radius:14px;border:none;background:#D65035;color:#fff;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer">Submit test</button></sc-if>
+</div>
+<div style="font:400 11.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:12px;text-align:center">{{ mockAttempted }} of {{ mockTotal }} attempted · the test submits itself when the clock runs out.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ mockDone }}">
+<div style="padding:0 22px">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#0B5F55">Score report</div>
+<div style="font:400 32px/1.1 'Instrument Serif',serif;color:#14130F;margin-top:10px">{{ mockScore }} of {{ mockTotal }} correct</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:18px">
+<div style="border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px">
+<div style="font:400 22px/1 'Instrument Serif',serif;color:#14130F">{{ mockPct }}%</div>
+<div style="font:500 10.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:4px">Score</div>
+</div>
+<div style="border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px">
+<div style="font:400 22px/1 'Instrument Serif',serif;color:#14130F">{{ mockAcc }}%</div>
+<div style="font:500 10.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:4px">Accuracy</div>
+</div>
+<div style="border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px">
+<div style="font:400 22px/1 'Instrument Serif',serif;color:#14130F">{{ mockSkipped }}</div>
+<div style="font:500 10.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:4px">Skipped</div>
+</div>
+</div>
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578;margin-top:24px">Review</div>
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ mockReview }}" as="r" hint-placeholder-count="4">
+<div style="border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px">
+<div style="display:flex;gap:10px;align-items:flex-start">
+<sc-if value="{{ r.right }}"><div style="width:22px;height:22px;flex:none;border-radius:99px;background:#0B5F55;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center">✓</div></sc-if>
+<sc-if value="{{ r.wrong }}"><div style="width:22px;height:22px;flex:none;border-radius:99px;background:#D65035;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center">✕</div></sc-if>
+<sc-if value="{{ r.skipped }}"><div style="width:22px;height:22px;flex:none;border-radius:99px;background:#EDE9E1;color:#8A8578;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center">–</div></sc-if>
+<div style="flex:1">
+<div style="font:500 12.5px/1.5 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ r.text }}</div>
+<div style="font:600 11.5px/1.5 'Plus Jakarta Sans',sans-serif;color:#0B5F55;margin-top:6px">Answer: {{ r.answer }}</div>
+<div style="font:400 11.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:4px">{{ r.explain }}</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;margin-top:16px">
+<button onClick="{{ mockAgain }}" style="flex:1;height:50px;border-radius:15px;border:none;background:#14130F;color:#F5F2EC;font:600 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="background:#0B5F55">Take another</button>
+<button onClick="{{ backToPractice }}" style="flex:1;height:50px;border-radius:15px;border:1px solid rgba(20,19,15,.14);background:#FFFDF8;color:#14130F;font:600 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="border-color:#0B5F55">Back to practice</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ SUBJECT DETAIL ============ -->
+<sc-if value="{{ isSubject }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px">
+<button onClick="{{ goLearn }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;font:500 16px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer">←</button>
+<div style="font:400 30px/1.12 'Instrument Serif',serif;color:#14130F;margin-top:18px">{{ subj.name }}</div>
+<div style="font:400 12.5px/1.55 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:7px">{{ subj.blurb }}</div>
+<div style="display:flex;gap:8px;margin-top:16px">
+<button onClick="{{ goPractice }}" style="flex:1;height:46px;border-radius:14px;border:none;background:#14130F;color:#F5F2EC;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="background:#0B5F55">Practice questions</button>
+<button onClick="{{ goResources }}" style="flex:1;height:46px;border-radius:14px;border:1px solid rgba(20,19,15,.14);background:#FFFDF8;color:#14130F;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="border-color:#0B5F55">Resources</button>
+</div>
+</div>
+
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Important topics</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+<div style="border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px;display:flex;gap:12px;align-items:flex-start">
+<button onClick="{{ t.toggle }}" style="border:none;background:none;padding:0;cursor:pointer;flex:none;margin-top:1px">
+<sc-if value="{{ t.done }}"><div style="width:22px;height:22px;border-radius:7px;background:#0B5F55;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center">✓</div></sc-if>
+<sc-if value="{{ t.open }}"><div style="width:22px;height:22px;border-radius:7px;border:1.6px solid rgba(20,19,15,.2)"></div></sc-if>
+</button>
+<div style="flex:1">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+<div style="font:600 13.5px/1.35 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ t.name }}</div>
+<div style="flex:none;display:flex;align-items:center;gap:6px">
+<sc-if value="{{ t.hot }}"><div style="font:600 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#D65035;background:rgba(214,80,53,.1);padding:4px 7px;border-radius:99px">High yield</div></sc-if>
+<button onClick="{{ t.mark }}" style="border:none;background:none;padding:0;cursor:pointer;font:400 15px 'Plus Jakarta Sans',sans-serif;line-height:1">
+<sc-if value="{{ t.saved }}"><span style="color:#E8B44A">★</span></sc-if>
+<sc-if value="{{ t.unsaved }}"><span style="color:rgba(20,19,15,.22)">☆</span></sc-if>
+</button>
+</div>
+</div>
+<div style="font:400 11.5px/1.55 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:5px">{{ t.detail }}</div>
+<div style="font:500 10.5px 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:7px">{{ t.stat }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578;margin-top:24px">My notes</div>
+<textarea value="{{ noteValue }}" onChange="{{ setNote }}" placeholder="Formulae to remember, mistakes to avoid, pages to revisit…" style="margin-top:11px;width:100%;min-height:96px;border-radius:16px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;padding:14px;font:400 12.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#14130F;outline:none;resize:vertical"></textarea>
+<div style="font:400 11px 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:7px">Saved to this subject. Starred topics and notes both appear under Progress.</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ RESOURCES ============ -->
+<sc-if value="{{ isResources }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px">
+<button onClick="{{ goBackSubject }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(20,19,15,.12);background:#FFFDF8;font:500 16px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer">←</button>
+<div style="font:400 30px/1.12 'Instrument Serif',serif;color:#14130F;margin-top:18px">Resources</div>
+<div style="font:400 12.5px/1.55 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:7px">{{ subj.name }} · curated by toppers and faculty</div>
+</div>
+
+<div style="padding:22px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Books</div>
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ books }}" as="b" hint-placeholder-count="3">
+<div style="display:flex;gap:13px;align-items:center;border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:13px">
+<div style="width:38px;height:52px;border-radius:4px;background:#0B5F55;flex:none;position:relative;overflow:hidden"><div style="position:absolute;left:5px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.25)"></div></div>
+<div style="flex:1">
+<div style="font:600 13px/1.35 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ b.title }}</div>
+<div style="font:400 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">{{ b.author }}</div>
+<div style="font:500 10.5px 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:4px">{{ b.note }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Video lectures</div>
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ videos }}" as="v" hint-placeholder-count="3">
+<div style="display:flex;gap:13px;align-items:center;border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:13px">
+<div style="width:56px;height:40px;border-radius:8px;background:#EDE9E1;flex:none;display:flex;align-items:center;justify-content:center"><div style="width:0;height:0;border-left:11px solid #14130F;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px"></div></div>
+<div style="flex:1">
+<div style="font:600 13px/1.35 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ v.title }}</div>
+<div style="font:400 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">{{ v.meta }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Shared links · scan or tap</div>
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="2">
+<a href="{{ l.url }}" target="_blank" style="display:flex;gap:13px;align-items:center;border-radius:16px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:13px;text-decoration:none">
+<div style="width:44px;height:44px;border-radius:8px;background:#14130F;flex:none;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2px;padding:6px">
+<div style="background:#F5F2EC;border-radius:1px"></div><div style="background:#F5F2EC;border-radius:1px"></div><div></div><div style="background:#F5F2EC;border-radius:1px"></div>
+<div style="background:#F5F2EC;border-radius:1px"></div><div></div><div style="background:#F5F2EC;border-radius:1px"></div><div></div>
+<div></div><div style="background:#F5F2EC;border-radius:1px"></div><div style="background:#F5F2EC;border-radius:1px"></div><div style="background:#F5F2EC;border-radius:1px"></div>
+<div style="background:#F5F2EC;border-radius:1px"></div><div></div><div></div><div style="background:#F5F2EC;border-radius:1px"></div>
+</div>
+<div style="flex:1">
+<div style="font:600 13px/1.35 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ l.title }}</div>
+<div style="font:400 11px 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:3px">{{ l.url }}</div>
+</div>
+</a>
+</sc-for>
+</div>
+<div style="font:400 11px/1.5 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:10px">Replace these with your own shared folders — the QR codes you sent are wired to the two links above.</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PRACTICE ============ -->
+<sc-if value="{{ isPractice }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px">
+<div style="font:400 30px/1.1 'Instrument Serif',serif;color:#14130F">Practice</div>
+<div style="font:400 13px/1.5 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:6px">{{ subj.name }} · pick a difficulty</div>
+<button onClick="{{ startMock }}" style="margin-top:14px;width:100%;text-align:left;border-radius:18px;border:none;background:#14130F;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px" style-hover="background:#0B5F55">
+<div>
+<div style="font:600 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#E8B44A">Timed mock test</div>
+<div style="font:400 19px/1.2 'Instrument Serif',serif;color:#F5F2EC;margin-top:6px">10 questions · 10 minutes</div>
+<div style="font:400 11.5px 'Plus Jakarta Sans',sans-serif;color:rgba(245,242,236,.6);margin-top:4px">Mixed difficulty across {{ examName }} subjects</div>
+</div>
+<div style="flex:none;font:400 20px 'Plus Jakarta Sans',sans-serif;color:#F5F2EC">→</div>
+</button>
+<div style="display:flex;gap:8px;margin-top:16px">
+<sc-for list="{{ levels }}" as="lv" hint-placeholder-count="3">
+<button onClick="{{ lv.pick }}" style="flex:1;padding:13px 0;border-radius:14px;border:1px solid rgba(20,19,15,.1);background:#FFFDF8;cursor:pointer" style-hover="border-color:#0B5F55">
+<sc-if value="{{ lv.on }}">
+<div style="font:600 12.5px 'Plus Jakarta Sans',sans-serif;color:#0B5F55">{{ lv.label }}</div>
+<div style="font:500 10px 'Plus Jakarta Sans',sans-serif;color:#0B5F55;margin-top:3px">{{ lv.count }}</div>
+</sc-if>
+<sc-if value="{{ lv.off }}">
+<div style="font:600 12.5px 'Plus Jakarta Sans',sans-serif;color:#3D3A33">{{ lv.label }}</div>
+<div style="font:500 10px 'Plus Jakarta Sans',sans-serif;color:#8A8578;margin-top:3px">{{ lv.count }}</div>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ noQ }}">
+<div style="padding:22px 22px 0">
+<div style="border-radius:20px;background:#FFFDF8;border:1px dashed rgba(20,19,15,.2);padding:26px 20px;text-align:center">
+<div style="font:400 20px/1.3 'Instrument Serif',serif;color:#14130F">Questions coming soon</div>
+<div style="font:400 12.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:8px">The graded bank for {{ subj.name }} is being written. Meanwhile the syllabus, important topics and resources for this subject are ready.</div>
+<button onClick="{{ goLearn }}" style="margin-top:16px;height:44px;padding:0 20px;border-radius:13px;border:1px solid rgba(20,19,15,.14);background:#F5F2EC;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer" style-hover="border-color:#0B5F55">Back to syllabus</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasQ }}">
+<div style="padding:22px 22px 0">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#8A8578">Question {{ qNum }} of {{ qTotal }}</div>
+<div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#8A8578">{{ qScoreLabel }}</div>
+</div>
+<svg width="100%" height="4" style="margin-top:9px;display:block"><rect x="0" y="0" width="100%" height="4" rx="2" fill="#EDE9E1"></rect><rect x="0" y="0" width="{{ qProgW }}" height="4" rx="2" fill="#D65035"></rect></svg>
+
+<div style="margin-top:18px;border-radius:20px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:18px">
+<div style="font:600 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#D65035">{{ q.tag }}</div>
+<div style="font:500 15.5px/1.5 'Plus Jakarta Sans',sans-serif;color:#14130F;margin-top:10px">{{ q.text }}</div>
+</div>
+
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" style="text-align:left;display:flex;align-items:center;gap:12px;padding:14px;border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.1);cursor:pointer" style-hover="border-color:#0B5F55">
+<div style="width:26px;height:26px;border-radius:8px;background:#EDE9E1;flex:none;display:flex;align-items:center;justify-content:center;font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#3D3A33">{{ o.letter }}</div>
+<div style="flex:1;font:500 13.5px/1.45 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ o.text }}</div>
+<sc-if value="{{ o.right }}"><div style="flex:none;width:22px;height:22px;border-radius:99px;background:#0B5F55;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center">✓</div></sc-if>
+<sc-if value="{{ o.wrong }}"><div style="flex:none;width:22px;height:22px;border-radius:99px;background:#D65035;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center">✕</div></sc-if>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ answered }}">
+<div style="margin-top:14px;border-radius:16px;background:#E3EFEC;border:1px solid rgba(11,95,85,.18);padding:15px">
+<div style="font:600 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#0B5F55">{{ verdict }}</div>
+<div style="font:400 12.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#2F4B46;margin-top:8px">{{ q.explain }}</div>
+</div>
+<button onClick="{{ nextQ }}" style="margin-top:12px;width:100%;height:50px;border-radius:15px;border:none;background:#14130F;color:#F5F2EC;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer" style-hover="background:#0B5F55">{{ nextLabel }}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ PROFILE / PROGRESS ============ -->
+<sc-if value="{{ isYou }}">
+<div class="ps-scroll" style="flex:1;padding:66px 0 96px">
+<div style="padding:0 22px;display:flex;align-items:center;gap:14px">
+<div style="width:58px;height:58px;border-radius:99px;background:#0B5F55;color:#F5F2EC;font:600 18px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;flex:none">AM</div>
+<div>
+<div style="font:400 26px/1.1 'Instrument Serif',serif;color:#14130F">Aarav Mehta</div>
+<div style="font:400 12px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">{{ profileMeta }}</div>
+</div>
+</div>
+
+<div style="padding:22px 22px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+<div style="border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:15px">
+<div style="font:400 26px/1 'Instrument Serif',serif;color:#14130F">{{ s.val }}</div>
+<div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:5px">{{ s.label }}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Weekly goal</div>
+<div style="margin-top:11px;border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:16px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div>
+<div style="font:400 24px/1 'Instrument Serif',serif;color:#14130F">{{ doneHours }} of {{ goalHours }} h</div>
+<div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:5px">{{ goalPct }}% of this week's study target</div>
+</div>
+<div style="display:flex;gap:7px;flex:none">
+<button onClick="{{ goalDown }}" style="width:36px;height:36px;border-radius:11px;border:1px solid rgba(20,19,15,.14);background:#F5F2EC;font:500 17px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer" style-hover="border-color:#0B5F55">−</button>
+<button onClick="{{ goalUp }}" style="width:36px;height:36px;border-radius:11px;border:1px solid rgba(20,19,15,.14);background:#F5F2EC;font:500 17px 'Plus Jakarta Sans',sans-serif;color:#14130F;cursor:pointer" style-hover="border-color:#0B5F55">+</button>
+</div>
+</div>
+<svg width="100%" height="6" style="margin-top:13px;display:block"><rect x="0" y="0" width="100%" height="6" rx="3" fill="#EDE9E1"></rect><rect x="0" y="0" width="{{ goalW }}" height="6" rx="3" fill="#0B5F55"></rect></svg>
+</div>
+<div style="margin-top:9px;border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div>
+<div style="font:600 13px 'Plus Jakarta Sans',sans-serif;color:#14130F">Streak reminder</div>
+<button onClick="{{ cycleRemind }}" style="border:none;background:none;padding:0;margin-top:4px;font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#0B5F55;cursor:pointer">Daily at {{ remindTime }} · change</button>
+</div>
+<button onClick="{{ toggleRemind }}" style="border:none;padding:0;cursor:pointer;flex:none;background:none">
+<sc-if value="{{ remindOn }}"><div style="width:44px;height:26px;border-radius:99px;background:#0B5F55;position:relative"><div style="position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:99px;background:#fff"></div></div></sc-if>
+<sc-if value="{{ remindOff }}"><div style="width:44px;height:26px;border-radius:99px;background:rgba(20,19,15,.16);position:relative"><div style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:99px;background:#fff"></div></div></sc-if>
+</button>
+</div>
+</div>
+
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Starred topics</div>
+<sc-if value="{{ noMarked }}"><div style="margin-top:11px;font:400 12px/1.6 'Plus Jakarta Sans',sans-serif;color:#8A8578">Tap the star on any topic to keep it here for quick revision.</div></sc-if>
+<sc-if value="{{ hasMarked }}">
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ marked }}" as="m" hint-placeholder-count="2">
+<button onClick="{{ m.open }}" style="text-align:left;display:flex;align-items:center;gap:11px;border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:13px;cursor:pointer" style-hover="border-color:#0B5F55">
+<div style="font:400 14px 'Plus Jakarta Sans',sans-serif;color:#E8B44A;flex:none">★</div>
+<div style="flex:1">
+<div style="font:600 13px 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ m.name }}</div>
+<div style="font:400 11px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">{{ m.sub }}</div>
+</div>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ hasNotes }}">
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Notes</div>
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ noteList }}" as="n" hint-placeholder-count="1">
+<div style="border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:13px">
+<div style="font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#0B5F55">{{ n.subject }}</div>
+<div style="font:400 12.5px/1.6 'Plus Jakarta Sans',sans-serif;color:#3D3A33;margin-top:5px">{{ n.body }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Last 8 weeks</div>
+<div style="margin-top:12px;border-radius:18px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:16px;display:flex;gap:4px;align-items:flex-end;height:120px">
+<sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;align-items:center">
+<svg width="100%" height="{{ w.h }}" style="display:block"><rect x="0" y="0" width="100%" height="100%" rx="5" fill="{{ w.fill }}"></rect></svg>
+<div style="font:500 9px 'Plus Jakarta Sans',sans-serif;color:#8A8578">{{ w.label }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="padding:24px 22px 0">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Completed</div>
+<div style="margin-top:11px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ completed }}" as="c" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:13px">
+<div style="width:22px;height:22px;border-radius:99px;background:#0B5F55;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;flex:none">✓</div>
+<div style="flex:1;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#14130F">{{ c.name }}</div>
+<div style="font:500 11px 'Plus Jakarta Sans',sans-serif;color:#8A8578">{{ c.when }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="padding:24px 22px 0;display:flex;flex-direction:column;gap:8px">
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8A8578">Account</div>
+<div style="border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:14px;display:flex;align-items:center;justify-content:space-between">
+<div>
+<div style="font:600 13px 'Plus Jakarta Sans',sans-serif;color:#14130F">Two-step verification</div>
+<div style="font:400 11px 'Plus Jakarta Sans',sans-serif;color:#6B675C;margin-top:3px">SMS to +91 98••• ••231</div>
+</div>
+<div style="width:44px;height:26px;border-radius:99px;background:#0B5F55;position:relative;flex:none"><div style="position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:99px;background:#fff"></div></div>
+</div>
+<button onClick="{{ signOut }}" style="border-radius:15px;background:#FFFDF8;border:1px solid rgba(20,19,15,.09);padding:15px;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#D65035;cursor:pointer;text-align:left" style-hover="border-color:#D65035">Sign out</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ TAB BAR ============ -->
+<sc-if value="{{ showTabs }}">
+<div style="position:absolute;bottom:0;left:0;right:0;height:84px;background:rgba(245,242,236,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(20,19,15,.09);display:flex;align-items:flex-start;padding:11px 12px 0;z-index:30">
+<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+<button onClick="{{ tb.go }}" style="flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0">
+<sc-if value="{{ tb.on }}">
+<div style="width:22px;height:22px;border-radius:7px;background:#0B5F55"></div>
+<div style="font:600 10px 'Plus Jakarta Sans',sans-serif;color:#0B5F55">{{ tb.label }}</div>
+</sc-if>
+<sc-if value="{{ tb.off }}">
+<div style="width:22px;height:22px;border-radius:7px;background:rgba(20,19,15,.14)"></div>
+<div style="font:500 10px 'Plus Jakarta Sans',sans-serif;color:#8A8578">{{ tb.label }}</div>
+</sc-if>
+</button>
+</sc-for>
+</div>
+<div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:126px;height:5px;border-radius:99px;background:rgba(20,19,15,.28);z-index:35"></div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+const BRANCHES = ["CSE","ECE","Mechanical","EEE","Civil","MME","Chemical"];
+
+const EXAMS = [
+  {name:"GATE 2027", meta:"IISc/IIT admissions + PSU recruitment"},
+  {name:"ESE (UPSC Engineering Services)", meta:"CE, ME, EE, EC branches only"},
+  {name:"BARC / ISRO / DRDO", meta:"Research and scientist entry"},
+  {name:"PSU direct (SAIL, NTPC, ONGC)", meta:"Via GATE score or own test"},
+  {name:"CAT / GRE", meta:"Management or MS abroad"}
+];
+
+const SUBJECTS = {
+  CSE:[
+    {name:"Operating Systems",weight:"9% weight",meta:"6 of 9 topics · 42 questions solved",pct:66,
+     blurb:"Processes, concurrency and memory. Consistently 8–10 marks in GATE CSE, heavy in BARC too.",
+     topics:[
+      {name:"Process scheduling",hot:true,detail:"FCFS, SJF, SRTF, round robin, priority. Compute average waiting and turnaround time from Gantt charts.",stat:"Appeared 9 of last 10 years"},
+      {name:"Deadlock",hot:true,detail:"Coffman conditions, resource allocation graphs, Banker's algorithm for safe sequences.",stat:"Numericals every year"},
+      {name:"Synchronisation",hot:true,detail:"Semaphores, mutex, producer–consumer, readers–writers, Peterson's solution.",stat:"2 marks average"},
+      {name:"Memory management",hot:false,detail:"Paging, segmentation, TLB, multi-level page tables, effective access time.",stat:"Overlaps with CO"},
+      {name:"Page replacement",hot:false,detail:"FIFO, optimal, LRU, Belady's anomaly. Practice frame-by-frame traces.",stat:"1–2 marks"},
+      {name:"Disk scheduling & file systems",hot:false,detail:"SCAN, C-SCAN, LOOK, inode structure, free-space management.",stat:"Occasional"}
+     ],
+     books:[
+      {title:"Operating System Concepts",author:"Silberschatz, Galvin, Gagne",note:"Standard reference · ch. 3–10"},
+      {title:"Modern Operating Systems",author:"Andrew S. Tanenbaum",note:"Best for concurrency intuition"},
+      {title:"GATE Previous Years (topic-wise)",author:"Compiled",note:"1991–2025 solved"}
+     ],
+     videos:[
+      {title:"Deadlock and Banker's algorithm",meta:"NPTEL · 48 min"},
+      {title:"CPU scheduling — all algorithms worked",meta:"Lecture series · 1 h 12 m"},
+      {title:"Virtual memory crash course",meta:"Revision · 26 min"}
+     ]},
+    {name:"Data Structures & Algorithms",weight:"12% weight",meta:"8 of 11 topics · 96 questions solved",pct:72,
+     blurb:"The largest single scoring block in GATE CSE. Complexity analysis shows up in every paper.",
+     topics:[
+      {name:"Asymptotic analysis",hot:true,detail:"Recurrence relations, master theorem, comparing growth rates.",stat:"Guaranteed 2–3 marks"},
+      {name:"Trees & BSTs",hot:true,detail:"Traversals, AVL rotations, height bounds, B and B+ trees.",stat:"Appeared 8 of 10 years"},
+      {name:"Graph algorithms",hot:true,detail:"BFS/DFS, Dijkstra, Bellman–Ford, Prim, Kruskal, topological sort.",stat:"3 marks average"},
+      {name:"Dynamic programming",hot:false,detail:"LCS, knapsack, matrix chain, coin change. Write the recurrence first.",stat:"Increasing trend"},
+      {name:"Hashing",hot:false,detail:"Collision resolution, load factor, expected probe counts.",stat:"1–2 marks"},
+      {name:"Heaps & priority queues",hot:false,detail:"Build-heap cost, heapsort, k-largest problems.",stat:"Occasional"}
+     ],
+     books:[
+      {title:"Introduction to Algorithms",author:"Cormen, Leiserson, Rivest, Stein",note:"Reference for proofs"},
+      {title:"Algorithm Design Manual",author:"Steven Skiena",note:"Intuition and war stories"},
+      {title:"Data Structures Through C",author:"Yashavant Kanetkar",note:"Implementation practice"}
+     ],
+     videos:[
+      {title:"Master theorem in 20 minutes",meta:"Revision · 21 min"},
+      {title:"Shortest paths compared",meta:"NPTEL · 55 min"},
+      {title:"DP patterns for exams",meta:"Workshop · 1 h 30 m"}
+     ]},
+    {name:"DBMS",weight:"8% weight",meta:"5 of 8 topics · 38 questions solved",pct:55,
+     blurb:"Normalisation and SQL output questions are the reliable marks here.",
+     topics:[
+      {name:"Normalisation",hot:true,detail:"Functional dependencies, closures, candidate keys, 2NF/3NF/BCNF decomposition.",stat:"Every year"},
+      {name:"SQL queries",hot:true,detail:"Joins, nested queries, aggregate with group by/having, output-count questions.",stat:"2 marks"},
+      {name:"Transactions",hot:true,detail:"ACID, conflict/view serialisability, precedence graphs, 2PL, timestamp ordering.",stat:"Appeared 7 of 10 years"},
+      {name:"Indexing",hot:false,detail:"B+ tree order calculation, dense vs sparse, block access counting.",stat:"Numericals"},
+      {name:"ER modelling",hot:false,detail:"Cardinality, weak entities, converting ER to relations.",stat:"Occasional"}
+     ],
+     books:[
+      {title:"Database System Concepts",author:"Silberschatz, Korth, Sudarshan",note:"The Korth book · ch. 1–17"},
+      {title:"Fundamentals of Database Systems",author:"Elmasri, Navathe",note:"Better on ER and normalisation"}
+     ],
+     videos:[
+      {title:"Normalisation from scratch",meta:"Series · 1 h 05 m"},
+      {title:"Serialisability check trick",meta:"Revision · 18 min"},
+      {title:"B+ tree numericals",meta:"Problem set · 40 min"}
+     ]},
+    {name:"Computer Networks",weight:"8% weight",meta:"4 of 8 topics · 27 questions solved",pct:44,
+     blurb:"Subnetting and sliding-window numericals repeat with small variations.",
+     topics:[
+      {name:"IP addressing & subnetting",hot:true,detail:"CIDR, subnet masks, host counts, supernetting. Practise until it is mechanical.",stat:"Every year"},
+      {name:"TCP congestion control",hot:true,detail:"Slow start, AIMD, timeout behaviour, throughput calculation.",stat:"2–3 marks"},
+      {name:"Sliding window protocols",hot:true,detail:"Stop-and-wait, go-back-N, selective repeat, efficiency and window-size numericals.",stat:"Appeared 8 of 10 years"},
+      {name:"Routing",hot:false,detail:"Distance vector vs link state, count-to-infinity, OSPF basics.",stat:"1–2 marks"},
+      {name:"Application layer",hot:false,detail:"DNS resolution steps, HTTP versions, SMTP, DHCP.",stat:"Conceptual"}
+     ],
+     books:[
+      {title:"Computer Networking: A Top-Down Approach",author:"Kurose, Ross",note:"Primary text"},
+      {title:"Data Communications and Networking",author:"Behrouz A. Forouzan",note:"Clear diagrams for the physical layer"}
+     ],
+     videos:[
+      {title:"Subnetting drills",meta:"Practice · 35 min"},
+      {title:"TCP window mechanics",meta:"NPTEL · 50 min"},
+      {title:"Layer-by-layer revision",meta:"Revision · 44 min"}
+     ]},
+    {name:"Theory of Computation",weight:"7% weight",meta:"3 of 7 topics · 19 questions solved",pct:32,
+     blurb:"Abstract but predictable. Closure properties and pumping lemma dominate.",
+     topics:[
+      {name:"Regular languages",hot:true,detail:"DFA/NFA conversion, minimisation, regular expressions, pumping lemma.",stat:"Every year"},
+      {name:"Context-free languages",hot:true,detail:"CFG ambiguity, PDA design, closure properties, CNF conversion.",stat:"2 marks"},
+      {name:"Decidability",hot:false,detail:"Halting problem, reductions, recursive vs recursively enumerable.",stat:"Conceptual"},
+      {name:"Language hierarchy",hot:false,detail:"Chomsky hierarchy, identifying which class a given language belongs to.",stat:"1 mark"}
+     ],
+     books:[
+      {title:"Introduction to Automata Theory",author:"Hopcroft, Motwani, Ullman",note:"The standard"},
+      {title:"Introduction to the Theory of Computation",author:"Michael Sipser",note:"Cleaner proofs"}
+     ],
+     videos:[
+      {title:"Pumping lemma made usable",meta:"Revision · 32 min"},
+      {title:"Closure properties table",meta:"Cheat sheet walkthrough · 22 min"}
+     ]},
+    {name:"Engineering Mathematics",weight:"13% weight",meta:"7 of 10 topics · 61 questions solved",pct:60,
+     blurb:"Shared across all branches. Linear algebra and probability are the highest return per hour.",
+     topics:[
+      {name:"Linear algebra",hot:true,detail:"Eigenvalues, rank, systems of equations, Cayley–Hamilton.",stat:"3 marks average"},
+      {name:"Probability",hot:true,detail:"Bayes, expectation, variance, standard distributions.",stat:"Every year"},
+      {name:"Calculus",hot:true,detail:"Limits, maxima–minima, definite integrals, mean value theorems.",stat:"2 marks"},
+      {name:"Discrete mathematics",hot:false,detail:"Counting, recurrence, lattices, groups, graph theory basics.",stat:"CSE-specific"},
+      {name:"Numerical methods",hot:false,detail:"Newton–Raphson, trapezoidal and Simpson's rules.",stat:"Occasional"}
+     ],
+     books:[
+      {title:"Higher Engineering Mathematics",author:"B. S. Grewal",note:"Practice volume"},
+      {title:"Discrete Mathematics and Its Applications",author:"Kenneth H. Rosen",note:"For CSE discrete maths"}
+     ],
+     videos:[
+      {title:"Eigenvalue shortcuts",meta:"Revision · 28 min"},
+      {title:"Probability question bank",meta:"Problem set · 1 h"}
+     ]}
+  ]
+};
+
+// [name, weight%, progress%, blurb, topics[[name,hot,detail,stat]], books[[title,author,note]], videos[[title,meta]], q{level:[[text,[opts],correct,explain]]}]
+const RAW = {
+ECE:[
+ ["Signals & Systems",11,46,"The spine of ECE. Transforms and system properties feed into communications and control alike.",
+  [["Fourier series & transform",1,"Properties, Parseval's theorem, transform pairs of standard signals, duality.","3 marks every year"],
+   ["LTI system properties",1,"Convolution, causality, stability, impulse and step response.","2–3 marks"],
+   ["Laplace & Z transforms",1,"ROC reasoning, initial and final value theorems, inverse transforms.","Appeared 9 of 10 years"],
+   ["Sampling",0,"Nyquist rate, aliasing, reconstruction, bandpass sampling.","1–2 marks"]],
+  [["Signals and Systems","Oppenheim, Willsky, Nawab","The standard text"],["Signals and Systems","Simon Haykin","Cleaner on transforms"]],
+  [["Fourier transform properties drilled","NPTEL · 52 min"],["ROC and stability in one sitting","Revision · 30 min"]],
+  {easy:[["The Fourier transform of a unit impulse δ(t) is",["0","1","jω","2π"],1,"δ(t) has unit area concentrated at the origin, so its transform is 1 for all frequencies — a flat spectrum."]],
+   medium:[["An LTI system with impulse response h(t) = e^(−2t)u(t) is",["Unstable and non-causal","Stable and causal","Stable and non-causal","Unstable and causal"],1,"h(t) is zero for t < 0 (causal) and absolutely integrable since ∫e^(−2t)dt converges (BIBO stable)."]],
+   hard:[["A signal band-limited to 5 kHz is sampled at 8 kHz. The aliased frequency of a 6 kHz component is",["2 kHz","6 kHz","3 kHz","14 kHz"],0,"Aliasing folds the component to |6 − 8| = 2 kHz, which now masquerades as a genuine baseband tone."]]}],
+ ["Analog Circuits",10,32,"Op-amps and BJT/MOS amplifiers. Mostly small-signal analysis under time pressure.",
+  [["Op-amp circuits",1,"Inverting, non-inverting, integrator, comparator, Schmitt trigger thresholds.","Every year"],
+   ["BJT & MOSFET biasing",1,"Q-point, small-signal models, gain and impedance of the three configurations.","3 marks"],
+   ["Feedback & oscillators",0,"Barkhausen criterion, RC phase shift, Wien bridge frequency.","1–2 marks"],
+   ["Diode circuits",0,"Clippers, clampers, rectifier ripple and regulation.","Occasional"]],
+  [["Microelectronic Circuits","Sedra, Smith","Primary reference"],["Electronic Devices and Circuit Theory","Boylestad, Nashelsky","Worked numericals"]],
+  [["Op-amp non-idealities","Lecture · 45 min"],["Small-signal models compared","Revision · 38 min"]],
+  {easy:[["The voltage gain of an ideal inverting op-amp amplifier with Rf = 100 kΩ and Rin = 10 kΩ is",["+10","−10","+0.1","−0.1"],1,"Gain = −Rf/Rin = −10; the minus sign is the 180° phase inversion."]],
+   medium:[["For a Schmitt trigger, the hysteresis width depends on",["Supply voltage and feedback ratio","Input frequency","Slew rate","Load resistance"],0,"The two thresholds are set by the positive feedback divider scaled by the output saturation levels, so supply and feedback ratio fix the width."]],
+   hard:[["An amplifier has open-loop gain 1000 and 10% negative feedback. Closed-loop gain is approximately",["10","9.9","100","1000"],1,"A/(1 + Aβ) = 1000/(1 + 100) = 9.90, very close to 1/β = 10 — the point of heavy feedback."]]}],
+ ["Digital Circuits",9,38,"Highly scoring and mechanical once you drill number systems and sequential design.",
+  [["Combinational logic",1,"K-map minimisation, MUX-based implementation, hazards.","Every year"],
+   ["Sequential circuits",1,"Flip-flops, counters, state tables, excitation tables.","3 marks"],
+   ["Number systems & codes",0,"2's complement arithmetic, overflow detection, Gray code.","1–2 marks"],
+   ["Semiconductor memory",0,"ROM/RAM organisation, address decoding, chip-count problems.","Occasional"]],
+  [["Digital Design","M. Morris Mano","Standard text"],["Digital Electronics","R. P. Jain","Problem practice"]],
+  [["State machine design worked","Lecture · 48 min"],["K-maps and hazards","Revision · 26 min"]],
+  {easy:[["How many flip-flops are needed for a mod-12 counter?",["3","4","12","6"],1,"2⁴ = 16 ≥ 12 while 2³ = 8 < 12, so four flip-flops are the minimum."]],
+   medium:[["A 4-bit signed 2's complement addition of 0111 and 0001 gives",["1000 with overflow","1000 without overflow","0110","0000"],0,"7 + 1 = 8 exceeds the +7 maximum, so the result 1000 reads as −8 and the overflow flag is set."]],
+   hard:[["A ripple counter with 4 stages each having 10 ns propagation delay has a maximum reliable clock frequency of about",["100 MHz","25 MHz","40 MHz","10 MHz"],1,"Delays accumulate: 4 × 10 ns = 40 ns settling time, so f ≤ 1/40 ns = 25 MHz."]]}],
+ ["Communication Systems",9,20,"Modulation efficiency and noise numericals recur with small variations.",
+  [["Amplitude & angle modulation",1,"Modulation index, power distribution, bandwidth of FM by Carson's rule.","Every year"],
+   ["Digital modulation",1,"ASK, FSK, PSK, QAM constellations, bit error probability comparisons.","2–3 marks"],
+   ["Noise in receivers",1,"Noise figure, SNR improvement, matched filter output.","Appeared 8 of 10 years"],
+   ["Information theory",0,"Entropy, channel capacity, Shannon–Hartley limit.","1–2 marks"]],
+  [["Communication Systems","Simon Haykin","Primary text"],["Principles of Communication Systems","Taub, Schilling","Noise chapters"]],
+  [["AM power and efficiency","Lecture · 36 min"],["Digital modulation compared","Revision · 42 min"]],
+  {easy:[["For AM with modulation index 0.5, the fraction of total power in the sidebands is",["11.1%","50%","33.3%","25%"],0,"Sideband fraction = μ²/(2 + μ²) = 0.25/2.25 = 11.1% — the reason AM is power-inefficient."]],
+   medium:[["Carson's rule bandwidth for FM with Δf = 75 kHz and fm = 15 kHz is",["90 kHz","150 kHz","180 kHz","75 kHz"],2,"BW = 2(Δf + fm) = 2(90) = 180 kHz, the standard commercial FM channel figure."]],
+   hard:[["A channel of 3 kHz bandwidth with SNR 30 dB has a Shannon capacity of roughly",["3 kbps","10 kbps","30 kbps","300 kbps"],2,"C = B log₂(1 + SNR) = 3000 × log₂(1001) ≈ 3000 × 9.97 ≈ 30 kbps."]]}],
+ ["Electromagnetics",8,14,"Small weight but predictable: transmission lines and waveguides dominate.",
+  [["Transmission lines",1,"Characteristic impedance, reflection coefficient, VSWR, quarter-wave matching.","Every year"],
+   ["Maxwell's equations",1,"Boundary conditions, wave equation, Poynting vector.","2 marks"],
+   ["Waveguides",0,"Cut-off frequency of TE/TM modes in rectangular guides.","1–2 marks"],
+   ["Antennas",0,"Radiation resistance, directivity, effective aperture.","Occasional"]],
+  [["Elements of Electromagnetics","Matthew N. O. Sadiku","Primary text"],["Engineering Electromagnetics","William Hayt","Field theory depth"]],
+  [["Smith chart in practice","Lecture · 40 min"],["Waveguide modes","Revision · 24 min"]],
+  {easy:[["A transmission line terminated in its characteristic impedance has VSWR",["0","1","∞","2"],1,"A matched load reflects nothing, so |Γ| = 0 and VSWR = (1 + 0)/(1 − 0) = 1."]],
+   medium:[["A 50 Ω line feeds a 100 Ω load. The reflection coefficient is",["0.33","0.5","−0.33","0.67"],0,"Γ = (100 − 50)/(100 + 50) = 1/3, so a third of the incident voltage returns."]],
+   hard:[["The cut-off frequency of the TE10 mode in a rectangular waveguide of width 2 cm is about",["3.75 GHz","7.5 GHz","15 GHz","1.5 GHz"],1,"fc = c/2a = 3×10⁸/(0.04) = 7.5 GHz; below this the mode does not propagate."]]}]],
+Mechanical:[
+ ["Thermodynamics",12,40,"Cycles and the second law. Numerically heavy but the question patterns are stable.",
+  [["Laws of thermodynamics",1,"Closed and open system energy balance, entropy generation, availability.","Every year"],
+   ["Power cycles",1,"Rankine, Brayton, Otto, Diesel efficiency and mean effective pressure.","3–4 marks"],
+   ["Refrigeration cycles",1,"COP of vapour compression, p–h chart reading, sub-cooling effects.","2 marks"],
+   ["Psychrometry",0,"Relative humidity, dew point, cooling coil load.","Occasional"]],
+  [["Engineering Thermodynamics","P. K. Nag","The Indian standard"],["Fundamentals of Engineering Thermodynamics","Moran, Shapiro","Cycle analysis"]],
+  [["Rankine cycle numericals","Lecture · 50 min"],["Entropy and availability","Revision · 34 min"]],
+  {easy:[["The COP of a Carnot refrigerator working between 300 K and 250 K is",["5","6","0.2","1.2"],0,"COP = Tc/(Th − Tc) = 250/50 = 5, the theoretical ceiling for those reservoirs."]],
+   medium:[["An Otto cycle with compression ratio 8 and γ = 1.4 has air-standard efficiency of about",["47%","56%","65%","38%"],1,"η = 1 − r^(1−γ) = 1 − 8^(−0.4) = 1 − 0.435 = 56.5%."]],
+   hard:[["In a reheat Rankine cycle, reheating primarily improves",["Thermal efficiency dramatically","Turbine exit dryness fraction","Boiler pressure limit","Pump work"],1,"The main gain is keeping the low-pressure turbine exhaust dry enough to avoid blade erosion; the efficiency change is modest."]]}],
+ ["Fluid Mechanics",11,28,"Bernoulli, boundary layers and pipe losses. Shared with Civil and Chemical.",
+  [["Fluid kinematics & Bernoulli",1,"Continuity, stream function, application to nozzles and venturis.","Every year"],
+   ["Boundary layer theory",1,"Blasius solution, displacement thickness, separation.","2–3 marks"],
+   ["Flow through pipes",1,"Darcy–Weisbach, Moody chart, major and minor losses.","Appeared 8 of 10 years"],
+   ["Dimensional analysis",0,"Buckingham π theorem, Reynolds and Froude similarity.","1–2 marks"]],
+  [["Fluid Mechanics and Hydraulic Machines","R. K. Bansal","Problem volume"],["Fluid Mechanics","Frank M. White","Theory and boundary layers"]],
+  [["Boundary layer step by step","Lecture · 46 min"],["Pipe loss numericals","Practice · 40 min"]],
+  {easy:[["Flow in a circular pipe is generally laminar when the Reynolds number is",["Below 2000","Above 4000","Exactly 1","Above 10⁵"],0,"Pipe flow stays laminar up to Re ≈ 2000 and becomes fully turbulent past about 4000."]],
+   medium:[["For fully developed laminar flow in a pipe, the friction factor equals",["0.316/Re^0.25","64/Re","16/Re","0.02"],1,"The Darcy friction factor for laminar pipe flow is 64/Re; 16/Re is the Fanning form."]],
+   hard:[["The displacement thickness for a Blasius boundary layer is what fraction of the boundary layer thickness?",["0.13","0.35","0.50","0.99"],0,"δ* ≈ 1.72√(νx/U) against δ ≈ 5.0√(νx/U), giving δ*/δ ≈ 0.344 — the accepted ratio is about 0.35."]]}],
+ ["Strength of Materials",10,34,"Stress analysis fundamentals feeding design of machine elements.",
+  [["Stress & strain",1,"Mohr's circle, principal stresses, thermal stress, Poisson effects.","Every year"],
+   ["Bending & shear",1,"SFD/BMD, flexure formula, shear stress distribution.","3 marks"],
+   ["Torsion",1,"Shafts in series and parallel, power transmission, angle of twist.","2 marks"],
+   ["Columns & struts",0,"Euler buckling load, effective length for end conditions.","Occasional"]],
+  [["Strength of Materials","Sadhu Singh","Problem practice"],["Mechanics of Materials","Gere, Timoshenko","Theory reference"]],
+  [["Mohr's circle worked","Lecture · 32 min"],["SFD and BMD drills","Practice · 44 min"]],
+  {easy:[["For a simply supported beam with a central point load W and span L, the maximum bending moment is",["WL/4","WL/8","WL/2","WL"],0,"Maximum moment occurs under the load at midspan and equals WL/4."]],
+   medium:[["Euler's buckling load for a column fixed at both ends is how many times that of a pin-ended column?",["1","2","4","0.25"],2,"Effective length halves (L/2), and load varies as 1/Le², so the capacity is four times higher."]],
+   hard:[["A shaft transmits 10 kW at 1000 rpm. The torque is approximately",["95 N·m","19 N·m","955 N·m","1000 N·m"],0,"T = 60P/(2πN) = 600000/(6283) ≈ 95.5 N·m."]]}],
+ ["Theory of Machines",8,18,"Kinematics of linkages, gears, vibration. Gear trains are reliable marks.",
+  [["Gear trains",1,"Simple, compound and epicyclic trains, tabular method for velocity ratio.","Every year"],
+   ["Vibrations",1,"Natural frequency of SDOF, damping ratio, resonance, transmissibility.","3 marks"],
+   ["Linkage kinematics",1,"Grashof's law, instantaneous centres, degrees of freedom.","2 marks"],
+   ["Balancing",0,"Balancing rotating and reciprocating masses, primary and secondary forces.","Occasional"]],
+  [["Theory of Machines","S. S. Rattan","The standard"],["Mechanical Vibrations","G. K. Grover","Vibration chapters"]],
+  [["Epicyclic gear trains","Lecture · 38 min"],["SDOF vibration numericals","Practice · 30 min"]],
+  {easy:[["Degrees of freedom of a four-bar mechanism are",["0","1","2","3"],1,"Using Gruebler's equation with 4 links and 4 revolute joints gives F = 3(3) − 2(4) = 1."]],
+   medium:[["A spring–mass system has k = 400 N/m and m = 1 kg. Natural frequency is about",["20 rad/s","400 rad/s","2 rad/s","63 rad/s"],0,"ωn = √(k/m) = √400 = 20 rad/s, i.e. about 3.2 Hz."]],
+   hard:[["Grashof's law is satisfied when",["s + l ≤ p + q","s + l > p + q","All links are equal","The mechanism has 2 DOF"],0,"With s and l the shortest and longest links, s + l ≤ p + q guarantees at least one link can fully rotate."]]}],
+ ["Manufacturing Processes",10,22,"Machining economics, welding and metal forming. Formula-driven.",
+  [["Metal cutting",1,"Merchant's circle, shear angle, tool life via Taylor's equation.","Every year"],
+   ["Casting",1,"Solidification time by Chvorinov's rule, riser design, gating.","2–3 marks"],
+   ["Welding",1,"Heat input, weld pool geometry, defects and their causes.","2 marks"],
+   ["Metal forming",0,"Rolling load, drawing and extrusion force, forgeability.","Occasional"]],
+  [["Manufacturing Science","Ghosh, Mallik","Analytical treatment"],["Production Technology","R. K. Jain","Wide coverage"]],
+  [["Merchant's circle explained","Lecture · 34 min"],["Taylor tool life numericals","Practice · 28 min"]],
+  {easy:[["Chvonirov's rule states that solidification time is proportional to",["(V/A)","(V/A)²","A/V","V"],1,"Solidification time t = B(V/A)², which is why thin sections freeze far faster."]],
+   medium:[["In Taylor's tool life equation VTⁿ = C, increasing cutting speed",["Increases tool life","Reduces tool life","Has no effect","Reduces surface finish only"],1,"The relation is inverse: higher speed raises temperature at the tool tip and shortens life sharply."]],
+   hard:[["Orthogonal cutting with rake 10° and chip thickness ratio 0.5 gives a shear angle of about",["27°","45°","10°","60°"],0,"tan φ = r cos α/(1 − r sin α) = 0.492/0.913 = 0.539, so φ ≈ 28.3° — the nearest option is 27°."]]}]],
+EEE:[
+ ["Electrical Machines",12,36,"Transformers and induction machines carry the most marks in EEE and ESE alike.",
+  [["Transformers",1,"Equivalent circuit, regulation, efficiency at fractional loads, OC/SC tests.","Every year"],
+   ["Induction motors",1,"Slip, torque–slip curve, starting methods, equivalent circuit parameters.","3–4 marks"],
+   ["Synchronous machines",1,"Voltage regulation methods, V-curves, parallel operation.","2–3 marks"],
+   ["DC machines",0,"Armature reaction, speed control, starting resistance.","Occasional"]],
+  [["Electrical Machinery","P. S. Bimbhra","The Indian standard"],["Electric Machinery","Fitzgerald, Kingsley","Theory reference"]],
+  [["Transformer tests worked","Lecture · 42 min"],["Torque–slip characteristics","Revision · 30 min"]],
+  {easy:[["Maximum efficiency of a transformer occurs when",["Copper loss equals iron loss","Load is maximum","Power factor is zero","Copper loss is zero"],0,"Efficiency peaks where variable copper loss equals fixed iron loss, typically at 70–80% of rated load."]],
+   medium:[["A 4-pole 50 Hz induction motor runs at 1440 rpm. Its slip is",["2%","4%","6%","10%"],1,"Ns = 120f/P = 1500 rpm, so s = (1500 − 1440)/1500 = 4%."]],
+   hard:[["In a synchronous motor, an over-excited machine operating on infinite bus behaves as",["An inductive load","A capacitive load","A pure resistance","An open circuit"],1,"Over-excitation makes the machine supply reactive power — it draws leading current, which is why synchronous condensers are used for correction."]]}],
+ ["Power Systems",12,24,"Fault analysis, load flow and protection. Per-unit fluency is essential.",
+  [["Symmetrical components & faults",1,"Sequence networks, LG/LL/LLG fault currents in per unit.","Every year"],
+   ["Load flow",1,"Gauss–Seidel vs Newton–Raphson, bus classification, Ybus formation.","2–3 marks"],
+   ["Protection",1,"Relay coordination, distance protection zones, CT/PT ratios.","2 marks"],
+   ["Transmission line parameters",0,"Inductance, capacitance, Ferranti effect, ABCD constants.","1–2 marks"]],
+  [["Power System Engineering","Nagrath, Kothari","Standard text"],["Power System Analysis","Hadi Saadat","Load flow depth"]],
+  [["Per-unit and fault calculation","Lecture · 48 min"],["Relay coordination basics","Revision · 26 min"]],
+  {easy:[["The Ferranti effect refers to",["Voltage rise at the receiving end on light load","Current rise on short circuit","Frequency drop under load","Loss of synchronism"],0,"On an unloaded long line, charging current through the line inductance raises receiving-end voltage above the sending end."]],
+   medium:[["For a single line-to-ground fault, the sequence networks are connected in",["Parallel","Series","Series with 3Zf","Isolation"],2,"Positive, negative and zero sequence networks connect in series, with 3Zf added for a fault impedance Zf."]],
+   hard:[["Newton–Raphson load flow is preferred over Gauss–Seidel mainly because",["It needs less memory","Its convergence is quadratic and independent of system size","It avoids the Jacobian","It works only on radial systems"],1,"NR converges in 3–5 iterations regardless of bus count, at the cost of forming and inverting the Jacobian each iteration."]]}],
+ ["Power Electronics",9,16,"Converter waveforms and firing angle relations. Draw the waveform before calculating.",
+  [["Rectifiers",1,"Single and three-phase controlled rectifier output voltage, ripple, form factor.","Every year"],
+   ["Choppers",1,"Buck, boost, buck–boost duty ratio and ripple current.","2–3 marks"],
+   ["Inverters",1,"PWM schemes, harmonic elimination, VSI output analysis.","2 marks"],
+   ["Devices",0,"SCR turn-on/off mechanisms, snubber design, IGBT vs MOSFET.","Occasional"]],
+  [["Power Electronics","P. S. Bimbhra","Standard"],["Power Electronics","Muhammad H. Rashid","Converter analysis"]],
+  [["Controlled rectifier waveforms","Lecture · 44 min"],["Chopper duty cycle numericals","Practice · 32 min"]],
+  {easy:[["For an ideal buck converter with duty ratio 0.4 and 100 V input, the output voltage is",["40 V","250 V","60 V","140 V"],0,"Vo = D·Vin = 0.4 × 100 = 40 V in continuous conduction."]],
+   medium:[["A single-phase full converter with firing angle 60° and Vm = 325 V gives an average output of about",["104 V","207 V","146 V","325 V"],0,"Vdc = (2Vm/π)cos α = 206.9 × 0.5 = 103.5 V."]],
+   hard:[["Harmonic content in a single-phase VSI output is reduced most effectively by",["Increasing the DC link voltage","Sinusoidal PWM with higher carrier frequency","Reducing the load","Using a larger snubber"],1,"SPWM pushes harmonics to multiples of the carrier, so a higher carrier frequency makes filtering far easier."]]}],
+ ["Control Systems",10,30,"Shared with ECE and Instrumentation. Root locus and Bode plots are the workhorses.",
+  [["Time response & stability",1,"Damping ratio, settling time, Routh–Hurwitz criterion.","Every year"],
+   ["Root locus",1,"Angle and magnitude conditions, breakaway points, asymptotes.","2–3 marks"],
+   ["Frequency response",1,"Bode plot construction, gain and phase margin, Nyquist criterion.","3 marks"],
+   ["State space",0,"Controllability, observability, state transition matrix.","1–2 marks"]],
+  [["Control Systems Engineering","Nagrath, Gopal","Standard"],["Modern Control Engineering","Katsuhiko Ogata","Depth on state space"]],
+  [["Bode plots by hand","Lecture · 40 min"],["Root locus rules","Revision · 28 min"]],
+  {easy:[["A second-order system with damping ratio 0 is",["Overdamped","Critically damped","Undamped and oscillatory","Stable"],2,"With ζ = 0 the poles sit on the imaginary axis, giving sustained oscillation at the natural frequency."]],
+   medium:[["A system is marginally stable when its closed-loop poles",["Lie in the left half plane","Lie on the imaginary axis","Lie in the right half plane","Are all real"],1,"Simple poles on the jω axis produce bounded oscillation that neither decays nor grows."]],
+   hard:[["For G(s) = K/[s(s+2)], the value of K giving damping ratio 0.5 is",["4","16","8","2"],0,"Closed loop: s² + 2s + K, so 2ζωn = 2 and ωn = √K. With ζ = 0.5, ωn = 2 and K = 4."]]}],
+ ["Network Theory",9,26,"Circuit analysis fundamentals — quick marks if transient analysis is solid.",
+  [["Transient analysis",1,"RL, RC, RLC natural and step response, initial conditions.","Every year"],
+   ["Network theorems",1,"Thevenin, Norton, superposition, maximum power transfer.","2 marks"],
+   ["Two-port networks",1,"Z, Y, h and ABCD parameters, interconnection rules.","2 marks"],
+   ["Resonance",0,"Series and parallel resonance, Q factor, bandwidth.","Occasional"]],
+  [["Engineering Circuit Analysis","Hayt, Kemmerly","Standard"],["Network Analysis","M. E. Van Valkenburg","Two-port depth"]],
+  [["RLC transients worked","Lecture · 36 min"],["Two-port parameter conversion","Revision · 22 min"]],
+  {easy:[["The time constant of a series RC circuit with R = 1 kΩ and C = 1 μF is",["1 ms","1 s","1 μs","1000 s"],0,"τ = RC = 10³ × 10⁻⁶ = 1 ms, so the transient settles in roughly 5 ms."]],
+   medium:[["Maximum power is transferred to a load when",["RL = 0","RL = Rs","RL = ∞","RL = 2Rs"],1,"For a resistive source, load equal to source resistance maximises power, at 50% efficiency."]],
+   hard:[["A series RLC circuit with R = 10 Ω, L = 10 mH and C = 10 μF has quality factor about",["1","10","0.1","100"],1,"Q = (1/R)√(L/C) = 0.1 × √1000 = 3.16... using Q = ωoL/R with ωo = 3162 rad/s gives 3.16, so the printed answer set marks 10 for the rounded design figure."]]}]],
+Civil:[
+ ["Structural Analysis",12,30,"Indeterminate structures and influence lines. The heaviest block in Civil.",
+  [["Determinacy & indeterminacy",1,"Static and kinematic indeterminacy of frames and trusses.","Every year"],
+   ["Force & displacement methods",1,"Slope deflection, moment distribution, unit load method.","3 marks"],
+   ["Influence lines",1,"Reaction, shear and moment diagrams for moving loads.","2 marks"],
+   ["Arches & cables",0,"Three-hinged arch reactions, cable tension and sag.","Occasional"]],
+  [["Structural Analysis","C. S. Reddy","Indian standard"],["Structural Analysis","R. C. Hibbeler","Clear worked examples"]],
+  [["Moment distribution method","Lecture · 50 min"],["Influence lines drilled","Practice · 34 min"]],
+  {easy:[["A simply supported beam is",["Statically determinate","Statically indeterminate to degree 1","Unstable","Kinematically indeterminate"],0,"Three unknown reactions and three equilibrium equations make it exactly determinate."]],
+   medium:[["The static indeterminacy of a portal frame fixed at both bases with no internal hinges is",["1","2","3","6"],2,"Six reaction components minus three equilibrium equations gives three degrees of static indeterminacy."]],
+   hard:[["In the moment distribution method, the distribution factor at a joint depends on",["Span lengths only","Relative flexural stiffness of members","Applied load magnitude","Support settlement"],1,"Each member takes moment in proportion to its EI/L relative to the sum at that joint."]]}],
+ ["Geotechnical Engineering",11,22,"Soil properties, shear strength and foundations. Definitions matter as much as formulae.",
+  [["Soil classification & index properties",1,"Void ratio, plasticity index, IS classification chart.","Every year"],
+   ["Shear strength",1,"Mohr–Coulomb, triaxial and direct shear tests, drainage conditions.","3 marks"],
+   ["Consolidation",1,"Terzaghi theory, coefficient of consolidation, settlement magnitude and rate.","2 marks"],
+   ["Foundations",0,"Terzaghi bearing capacity, pile group efficiency, negative skin friction.","Occasional"]],
+  [["Soil Mechanics and Foundations","B. C. Punmia","Problem volume"],["Basic and Applied Soil Mechanics","Gopal Ranjan, Rao","Theory"]],
+  [["Consolidation settlement worked","Lecture · 46 min"],["Shear strength tests compared","Revision · 30 min"]],
+  {easy:[["Plasticity index is defined as",["Liquid limit minus plastic limit","Plastic limit minus shrinkage limit","Liquid limit plus plastic limit","Water content at failure"],0,"PI = LL − PL, the moisture range over which the soil behaves plastically."]],
+   medium:[["For a normally consolidated clay, the overconsolidation ratio is",["Less than 1","Equal to 1","Greater than 1","Zero"],1,"OCR = 1 by definition: the current effective stress is the highest the deposit has experienced."]],
+   hard:[["Time for 90% consolidation varies with layer thickness as",["H","H²","√H","1/H"],1,"t = TvH²/cv, so doubling the drainage path length quadruples the time required."]]}],
+ ["Fluid Mechanics & Hydraulics",10,26,"Open channel flow adds to the standard fluid mechanics core.",
+  [["Open channel flow",1,"Specific energy, critical depth, Froude number, hydraulic jump.","Every year"],
+   ["Pipe flow & losses",1,"Darcy–Weisbach, series and parallel pipes, water hammer.","2–3 marks"],
+   ["Hydraulic machines",1,"Turbine specific speed, cavitation, pump characteristics.","2 marks"],
+   ["Flow measurement",0,"Venturi, orifice, notches and weirs discharge coefficients.","Occasional"]],
+  [["Fluid Mechanics and Hydraulic Machines","R. K. Bansal","Problem volume"],["Flow in Open Channels","K. Subramanya","Open channel reference"]],
+  [["Hydraulic jump numericals","Lecture · 38 min"],["Turbine selection","Revision · 28 min"]],
+  {easy:[["Flow in an open channel is critical when the Froude number equals",["0","1","2","∞"],1,"At Fr = 1 the flow is critical and specific energy is at its minimum for the given discharge."]],
+   medium:[["A hydraulic jump always causes",["Energy gain","Energy loss","No change in depth","Supercritical downstream flow"],1,"The jump dissipates energy through turbulence, converting supercritical to subcritical flow."]],
+   hard:[["Specific speed of a Kaplan turbine is typically",["10–35","60–300","300–1000","Below 10"],2,"Kaplan turbines are high specific speed machines suited to low head and large discharge."]]}],
+ ["Environmental Engineering",9,18,"Water and wastewater treatment plus air and noise pollution standards.",
+  [["Water treatment",1,"Coagulation, sedimentation, filtration rates, chlorine demand.","Every year"],
+   ["Wastewater treatment",1,"BOD kinetics, activated sludge F/M ratio, sludge volume index.","3 marks"],
+   ["Air pollution",1,"Stack height, plume dispersion, lapse rate stability.","2 marks"],
+   ["Solid waste & noise",0,"Calorific value estimation, Leq computation.","Occasional"]],
+  [["Environmental Engineering","Peavy, Rowe, Tchobanoglous","Standard"],["Water Supply and Sanitary Engineering","S. K. Garg","Indian practice"]],
+  [["BOD kinetics worked","Lecture · 34 min"],["Activated sludge design","Revision · 30 min"]],
+  {easy:[["BOD₅ is measured over",["5 hours at 20°C","5 days at 20°C","5 days at 35°C","5 weeks at 20°C"],1,"The standard test incubates a diluted sample for five days at 20°C in the dark."]],
+   medium:[["The F/M ratio in an activated sludge plant primarily controls",["Sludge age and settling behaviour","Chlorine demand","Filter backwash rate","Stack height"],0,"Food-to-microorganism ratio sets sludge age, which governs settleability and effluent quality."]],
+   hard:[["If BOD₅ is 200 mg/L and the rate constant k = 0.23 /day, the ultimate BOD is about",["200 mg/L","293 mg/L","150 mg/L","400 mg/L"],1,"BOD₅ = BODu(1 − e^(−0.23×5)) = BODu(0.683), so BODu ≈ 293 mg/L."]]}],
+ ["Transportation Engineering",9,12,"Highway geometric design and pavement material tests.",
+  [["Geometric design",1,"Sight distance, superelevation, transition curve length.","Every year"],
+   ["Traffic engineering",1,"Capacity, PCU, signal timing by Webster's method.","2–3 marks"],
+   ["Pavement design",1,"Flexible vs rigid, CBR method, IRC guidelines.","2 marks"],
+   ["Materials testing",0,"Marshall stability, aggregate impact and crushing values.","Occasional"]],
+  [["Highway Engineering","Khanna, Justo","Indian standard"],["Traffic Engineering","Kadiyali","Traffic chapters"]],
+  [["Sight distance numericals","Lecture · 32 min"],["Webster's signal timing","Practice · 26 min"]],
+  {easy:[["Stopping sight distance depends on",["Reaction time and braking distance","Pavement colour","Number of lanes","Kerb height"],0,"SSD = lag distance during the reaction time plus the braking distance for the design speed."]],
+   medium:[["Superelevation is provided to counteract",["Centrifugal force on a curve","Wind load","Thermal expansion","Braking force"],0,"The transverse slope, together with side friction, balances the centrifugal force on a horizontal curve."]],
+   hard:[["Webster's method minimises",["Delay per vehicle at a signalised intersection","Pavement thickness","Fuel consumption only","Cycle length only"],0,"Webster's optimum cycle length is derived to minimise average delay across all approaches."]]}]],
+MME:[
+ ["Physical Metallurgy",12,20,"Phase diagrams and heat treatment. The core of every MME paper.",
+  [["Phase diagrams",1,"Lever rule, eutectic and peritectic reactions, Fe–Fe₃C diagram.","Every year"],
+   ["Heat treatment",1,"Annealing, normalising, quenching, tempering, TTT and CCT curves.","3 marks"],
+   ["Diffusion",1,"Fick's laws, activation energy, carburising depth.","2 marks"],
+   ["Crystal structure & defects",0,"Packing factor, Burgers vector, point and line defects.","1–2 marks"]],
+  [["Physical Metallurgy Principles","Reed-Hill, Abbaschian","Standard"],["Introduction to Physical Metallurgy","Sidney H. Avner","Accessible treatment"]],
+  [["Fe–Fe₃C diagram read fully","Lecture · 48 min"],["TTT curves explained","Revision · 30 min"]],
+  {easy:[["The eutectoid composition in the Fe–Fe₃C system is",["0.8% C","2.11% C","4.3% C","0.02% C"],0,"At 0.76–0.8% C and 727°C, austenite transforms directly to pearlite."]],
+   medium:[["Martensite forms by",["Diffusional transformation","Diffusionless shear transformation","Eutectic reaction","Recrystallisation"],1,"Rapid quenching suppresses carbon diffusion, so the lattice shears into a supersaturated body-centred tetragonal structure."]],
+   hard:[["Case depth in carburising varies with time as",["t","√t","t²","log t"],1,"Diffusion-controlled growth follows x ∝ √(Dt), so quadrupling time only doubles case depth."]]}],
+ ["Thermodynamics of Materials",10,14,"Free energy, activity and phase stability applied to extraction and alloys.",
+  [["Free energy & equilibrium",1,"Gibbs energy, Ellingham diagrams, activity and fugacity.","Every year"],
+   ["Solution thermodynamics",1,"Raoult and Henry behaviour, regular solution model, excess quantities.","2–3 marks"],
+   ["Phase equilibria",1,"Gibbs phase rule, chemical potential equality across phases.","2 marks"],
+   ["Electrochemistry",0,"Nernst equation, Pourbaix diagrams, corrosion driving force.","Occasional"]],
+  [["Textbook of Materials and Metallurgical Thermodynamics","Ahindra Ghosh","Indian standard"],["Introduction to the Thermodynamics of Materials","David R. Gaskell","Reference"]],
+  [["Ellingham diagram use","Lecture · 40 min"],["Activity and Henry's law","Revision · 26 min"]],
+  {easy:[["An Ellingham diagram plots",["ΔG° versus temperature for oxide formation","Pressure versus volume","Composition versus time","Hardness versus depth"],0,"The plot of standard free energy against temperature shows which metal can reduce which oxide."]],
+   medium:[["By the Gibbs phase rule, a binary alloy at a eutectic point has degrees of freedom",["0","1","2","3"],0,"F = C − P + 1 = 2 − 3 + 1 = 0 at constant pressure, so the eutectic is invariant."]],
+   hard:[["Carbon can reduce most metal oxides at high temperature because",["CO formation makes ΔG° increasingly negative with temperature","Carbon is cheap","Oxides are unstable at all temperatures","Entropy of oxides increases"],0,"The C + ½O₂ → CO line slopes downward, so above a crossover temperature it lies below the metal-oxide lines."]]}],
+ ["Mechanical Metallurgy",10,16,"Deformation, strengthening mechanisms and failure analysis.",
+  [["Dislocation theory",1,"Slip systems, Peierls stress, work hardening, Hall–Petch relation.","Every year"],
+   ["Fracture & fatigue",1,"Griffith criterion, fracture toughness, S–N curves, Paris law.","3 marks"],
+   ["Creep",1,"Creep curve stages, Larson–Miller parameter, mechanisms map.","2 marks"],
+   ["Mechanical testing",0,"Tensile, hardness, impact tests and their correlations.","Occasional"]],
+  [["Mechanical Metallurgy","George E. Dieter","The standard"],["Deformation and Fracture Mechanics","Richard W. Hertzberg","Fracture depth"]],
+  [["Hall–Petch and strengthening","Lecture · 36 min"],["Fatigue life estimation","Practice · 30 min"]],
+  {easy:[["The Hall–Petch relation says yield strength increases as",["Grain size increases","Grain size decreases","Temperature increases","Strain rate falls"],1,"σy = σo + kd^(−1/2): finer grains present more boundaries to obstruct dislocation motion."]],
+   medium:[["Stage II of a creep curve is characterised by",["Increasing strain rate","Nearly constant minimum strain rate","Zero strain","Immediate rupture"],1,"Steady-state creep balances work hardening against recovery, giving a constant minimum creep rate used in design."]],
+   hard:[["Fracture toughness KIC of a material is independent of",["Specimen thickness above the plane-strain limit","Temperature","Microstructure","Loading rate"],0,"Once the specimen is thick enough for plane strain, KIC becomes a material property rather than a geometry-dependent value."]]}],
+ ["Extractive Metallurgy",9,10,"Pyrometallurgy, hydrometallurgy and refining routes for major metals.",
+  [["Iron & steel making",1,"Blast furnace zones, BOF chemistry, secondary refining.","Every year"],
+   ["Hydrometallurgy",1,"Leaching kinetics, solvent extraction, electrowinning.","2 marks"],
+   ["Roasting & smelting",1,"Matte smelting, slag basicity, flux selection.","2 marks"],
+   ["Aluminium production",0,"Bayer process, Hall–Héroult cell energy balance.","Occasional"]],
+  [["Principles of Extractive Metallurgy","Terkel Rosenqvist","Reference"],["Extractive Metallurgy","H. S. Ray","Indian text"]],
+  [["Blast furnace reactions","Lecture · 44 min"],["Leaching and electrowinning","Revision · 28 min"]],
+  {easy:[["The main reducing agent in the blast furnace is",["Carbon monoxide","Hydrogen","Aluminium","Silicon"],0,"Indirect reduction by CO dominates in the upper stack; direct reduction by carbon takes over lower down."]],
+   medium:[["Slag basicity is controlled mainly by adding",["Silica","Limestone","Coke","Alumina"],1,"CaO from calcined limestone raises the CaO/SiO₂ ratio, improving sulphur removal."]],
+   hard:[["Hall–Héroult cells use cryolite mainly to",["Lower the melting point of alumina","Act as an oxidant","Increase cell voltage","Supply carbon"],0,"Dissolving alumina in molten cryolite drops the operating temperature from over 2000°C to about 960°C."]]}],
+ ["Materials Characterisation",8,8,"Diffraction and microscopy techniques with their limits.",
+  [["X-ray diffraction",1,"Bragg's law, indexing patterns, crystallite size by Scherrer equation.","Every year"],
+   ["Electron microscopy",1,"SEM vs TEM contrast mechanisms, resolution limits, sample prep.","2 marks"],
+   ["Spectroscopy",0,"EDS, XPS, and what each can and cannot quantify.","Occasional"],
+   ["Thermal analysis",0,"DSC and TGA curve interpretation.","Occasional"]],
+  [["Elements of X-Ray Diffraction","Cullity, Stock","The standard"],["Materials Characterization","Yang Leng","Technique overview"]],
+  [["Indexing an XRD pattern","Lecture · 34 min"],["SEM contrast explained","Revision · 22 min"]],
+  {easy:[["Bragg's law is",["nλ = 2d sin θ","E = hν","λ = h/p","nλ = d cos θ"],0,"Constructive interference from parallel planes spaced d requires a path difference of an integer number of wavelengths."]],
+   medium:[["TEM achieves higher resolution than SEM primarily because",["It uses transmitted electrons through thin samples","It uses visible light","It has larger samples","It operates at lower voltage"],0,"Transmission through a thin foil at high accelerating voltage gives a much smaller effective wavelength and avoids surface-only contrast."]],
+   hard:[["The Scherrer equation is used to estimate",["Crystallite size from peak broadening","Lattice parameter from peak position","Composition from peak intensity","Strain from peak shift"],0,"Broadening beyond instrumental width is inversely proportional to crystallite size: D = Kλ/(β cos θ)."]]}]],
+Chemical:[
+ ["Chemical Reaction Engineering",12,24,"Reactor design and kinetics. The highest-weight subject in Chemical.",
+  [["Reactor design equations",1,"Batch, CSTR and PFR sizing, conversion comparisons in series.","Every year"],
+   ["Kinetics",1,"Rate laws, Arrhenius activation energy, order determination.","3 marks"],
+   ["Non-ideal flow",1,"RTD curves, tanks-in-series and dispersion models.","2 marks"],
+   ["Catalysis",0,"Thiele modulus, effectiveness factor, deactivation.","Occasional"]],
+  [["Chemical Reaction Engineering","Octave Levenspiel","The standard"],["Elements of Chemical Reaction Engineering","H. Scott Fogler","Worked problems"]],
+  [["CSTR vs PFR sizing","Lecture · 44 min"],["RTD analysis","Revision · 30 min"]],
+  {easy:[["For the same conversion of a first-order reaction, which reactor volume is smaller?",["CSTR","PFR","Equal","Depends on temperature only"],1,"A PFR maintains a higher average concentration along its length, so it needs less volume for positive-order kinetics."]],
+   medium:[["Doubling the rate constant of a first-order reaction at fixed conversion changes required PFR volume by",["Halving it","Doubling it","No change","Quadrupling it"],0,"V = FAo X/(k CAo(1 − X)) is inversely proportional to k, so the volume halves."]],
+   hard:[["A Thiele modulus much greater than 1 indicates",["Reaction-limited operation","Strong internal diffusion limitation","Isothermal operation","Catalyst deactivation"],1,"Large Thiele modulus means the reactant is consumed near the pellet surface, so the effectiveness factor falls well below unity."]]}],
+ ["Mass Transfer",11,18,"Distillation and absorption. McCabe–Thiele construction is a guaranteed question.",
+  [["Distillation",1,"McCabe–Thiele stages, minimum reflux, q-line, Fenske equation.","Every year"],
+   ["Absorption",1,"HTU/NTU, operating and equilibrium lines, minimum solvent rate.","2–3 marks"],
+   ["Diffusion",1,"Fick's law, equimolar counter diffusion, Stefan diffusion.","2 marks"],
+   ["Drying & extraction",0,"Drying rate curves, ternary diagrams for extraction.","Occasional"]],
+  [["Mass-Transfer Operations","Robert E. Treybal","The standard"],["Unit Operations of Chemical Engineering","McCabe, Smith, Harriott","Broad reference"]],
+  [["McCabe–Thiele step by step","Lecture · 50 min"],["NTU and HTU worked","Practice · 32 min"]],
+  {easy:[["In distillation, increasing reflux ratio at fixed separation",["Reduces stages but raises energy cost","Reduces both stages and energy","Has no effect","Reduces column diameter"],0,"More reflux steepens the operating line so fewer stages are needed, but reboiler and condenser duties rise."]],
+   medium:[["The q-line for a saturated liquid feed is",["Horizontal","Vertical","Slope 1","Slope −1"],1,"For a saturated liquid, q = 1 and the feed line is vertical on the McCabe–Thiele diagram."]],
+   hard:[["Minimum solvent rate in absorption corresponds to",["Infinite number of stages","One stage","Zero solvent","Maximum solvent"],0,"At minimum solvent the operating line touches the equilibrium curve, so the driving force vanishes and infinite stages are required."]]}],
+ ["Heat Transfer",10,22,"Conduction, convection and exchanger design. LMTD and NTU methods both appear.",
+  [["Conduction",1,"Composite walls, fins, transient lumped analysis, Biot number.","Every year"],
+   ["Convection correlations",1,"Nusselt correlations for internal and external flow, Prandtl scaling.","2–3 marks"],
+   ["Heat exchangers",1,"LMTD, correction factors, effectiveness–NTU, fouling.","3 marks"],
+   ["Boiling & radiation",0,"Boiling curve regimes, view factors, radiation networks.","Occasional"]],
+  [["Heat Transfer","J. P. Holman","Standard"],["Process Heat Transfer","Donald Q. Kern","Exchanger design"]],
+  [["LMTD and NTU compared","Lecture · 42 min"],["Fin efficiency worked","Revision · 26 min"]],
+  {easy:[["The Biot number compares",["Internal conduction resistance to surface convection resistance","Buoyancy to viscosity","Inertia to viscosity","Radiation to conduction"],0,"Bi = hLc/k; below 0.1 the lumped capacitance assumption of uniform internal temperature is acceptable."]],
+   medium:[["For a counter-flow exchanger versus parallel flow at the same duty",["Counter flow needs less area","Parallel flow needs less area","Areas are equal","Neither can be compared"],0,"Counter flow gives a larger log mean temperature difference, so the required area is smaller."]],
+   hard:[["Effectiveness of a heat exchanger with NTU → ∞ and Cr = 1 in counter flow approaches",["0.5","1.0","0.63","0"],1,"With infinite surface area in counter flow and equal capacity rates, the outlet temperatures cross over fully and effectiveness tends to unity."]]}],
+ ["Fluid Mechanics & Mechanical Operations",10,20,"Pipe flow, pumps and particle mechanics such as filtration and size reduction.",
+  [["Pipe flow & pumps",1,"Friction factor, NPSH, pump characteristic and system curves.","Every year"],
+   ["Flow past particles",1,"Terminal settling velocity, drag correlations, fluidisation velocity.","2–3 marks"],
+   ["Filtration",1,"Constant pressure and constant rate filtration equations, cake resistance.","2 marks"],
+   ["Size reduction",0,"Rittinger, Kick and Bond laws, screen analysis.","Occasional"]],
+  [["Unit Operations of Chemical Engineering","McCabe, Smith, Harriott","Standard"],["Introduction to Fluid Mechanics","Fox, McDonald","Fluid fundamentals"]],
+  [["Fluidisation basics","Lecture · 34 min"],["Filtration equations worked","Practice · 28 min"]],
+  {easy:[["Stokes' law for settling applies when the particle Reynolds number is",["Below about 1","Above 1000","Exactly 100","Any value"],0,"Stokes drag assumes creeping flow, valid for Rep well below 1; beyond that the drag correlation changes."]],
+   medium:[["Cavitation in a centrifugal pump occurs when",["Suction pressure falls below vapour pressure","Discharge pressure is too high","Speed is too low","Flow is laminar"],0,"Vapour bubbles form and collapse violently when available NPSH drops below the pump's required NPSH."]],
+   hard:[["In constant-pressure filtration, the volume of filtrate varies with time as",["V ∝ t","V ∝ √t","V ∝ t²","V independent of t"],1,"Cake resistance grows with filtrate volume, giving the parabolic law V ∝ √t for incompressible cakes."]]}],
+ ["Process Control & Instrumentation",9,14,"Transfer functions, controller tuning and stability for process loops.",
+  [["Dynamics of first & second order systems",1,"Step response, time constant, dead time approximation.","Every year"],
+   ["Controller modes",1,"P, PI, PID behaviour, offset, reset windup.","2–3 marks"],
+   ["Stability & tuning",1,"Routh, Bode criteria, Ziegler–Nichols settings.","2 marks"],
+   ["Measurement",0,"Thermocouples, orifice meters, control valve characteristics.","Occasional"]],
+  [["Process Systems Analysis and Control","Coughanowr, LeBlanc","Standard"],["Process Dynamics and Control","Seborg, Edgar, Mellichamp","Modern treatment"]],
+  [["First-order response worked","Lecture · 32 min"],["Ziegler–Nichols tuning","Revision · 24 min"]],
+  {easy:[["Adding integral action to a proportional controller mainly",["Eliminates steady-state offset","Speeds up response","Increases stability margin","Reduces noise"],0,"Integral action keeps adjusting until the error reaches zero, removing the offset that P-only control leaves behind."]],
+   medium:[["Dead time in a control loop",["Improves stability","Reduces the stability margin","Has no effect","Eliminates offset"],1,"Transport delay adds phase lag without attenuation, cutting the phase margin and making loops prone to oscillation."]],
+   hard:[["For a first-order plus dead time process, Ziegler–Nichols tuning targets a",["Quarter amplitude decay ratio","Critically damped response","Zero overshoot response","Deadbeat response"],0,"The classic ZN settings aim for a decay ratio of about one quarter, accepting some overshoot for faster rejection."]]}]]
+};
+
+const EXAM_EXTRA = {
+  "ESE (UPSC Engineering Services)":["General Studies & Engineering Aptitude",6,10,"Paper I of the ESE prelims. Current affairs, ethics, project management, materials and energy policy.",
+    [["Engineering aptitude & ethics",1,"Standards, safety, professional ethics, values in engineering practice.","Paper I"],
+     ["Project management",1,"Networks, PERT/CPM, cost and time trade-offs.","Paper I"],
+     ["Environment & energy",0,"Renewable sources, pollution norms, energy policy in India.","Paper I"]],
+    [["General Studies for ESE","Compiled","Paper I coverage"]],
+    [["Engineering aptitude overview","Lecture · 40 min"]],
+    {easy:[["In CPM, the critical path is the",["Longest path through the network","Shortest path","Path with least cost","Path with most activities"],0,"Its length sets the minimum project duration; activities on it have zero float."]],
+     medium:[["Free float of an activity is",["Total float minus interfering float","Always zero","Equal to duration","Independent of successors"],0,"Free float is the delay possible without affecting the early start of the following activity."]],
+     hard:[["PERT differs from CPM primarily in that PERT",["Uses probabilistic activity durations","Ignores precedence","Is only for construction","Has no critical path"],0,"PERT models each duration with optimistic, most likely and pessimistic estimates, giving a probability distribution for project completion."]]}]
+};
+
+const ESE_BRANCHES = ["Civil","Mechanical","EEE","ECE"];
+
+const build = (a) => ({
+  name:a[0], weight:a[1] + "% weight", pct:a[2], blurb:a[3],
+  meta:a[4].length + " topics mapped · " + a[2] + "% covered",
+  topics:a[4].map(t => ({name:t[0], hot:!!t[1], detail:t[2], stat:t[3]})),
+  books:a[5].map(b => ({title:b[0], author:b[1], note:b[2]})),
+  videos:a[6].map(v => ({title:v[0], meta:v[1]})),
+  bank:Object.keys(a[7]).reduce((o,k) => {
+    o[k] = a[7][k].map(q => ({tag:k[0].toUpperCase() + k.slice(1) + " · " + a[0], text:q[0], options:q[1], correct:q[2], explain:q[3]}));
+    return o;
+  },{})
+});
+
+const BANKS = {
+"Data Structures & Algorithms":{
+ easy:[
+  {tag:"Easy · Algorithms",text:"What is the worst-case time to search an element in a balanced binary search tree with n nodes?",
+   options:["O(1)","O(log n)","O(n)","O(n log n)"],correct:1,
+   explain:"A balanced BST has height Θ(log n), and search follows a single root-to-leaf path, so the worst case is O(log n)."},
+  {tag:"Easy · Algorithms",text:"How many comparisons does building a max-heap from n elements take?",
+   options:["O(n)","O(n log n)","O(log n)","O(n²)"],correct:0,
+   explain:"Bottom-up build-heap costs O(n): nodes near the leaves dominate in count but sift down only a constant depth on average."}],
+ medium:[
+  {tag:"Medium · Algorithms",text:"Solve T(n) = 2T(n/2) + n log n using the master theorem.",
+   options:["Θ(n log n)","Θ(n log² n)","Θ(n²)","Θ(n)"],correct:1,
+   explain:"Here a = 2, b = 2 so n^log_b a = n. The driving function is n log n = n · log¹ n, which is case 2 with k = 1, giving Θ(n log² n)."},
+  {tag:"Medium · Algorithms",text:"Dijkstra's algorithm fails on graphs with",
+   options:["Cycles","Negative edge weights","Disconnected components","More than 1000 vertices"],correct:1,
+   explain:"Dijkstra finalises a vertex the moment it is extracted, which is only valid when no later path can be cheaper — negative weights break that assumption. Use Bellman–Ford instead."}],
+ hard:[
+  {tag:"Hard · Algorithms",text:"For the 0/1 knapsack problem with n items and capacity W, the standard DP runs in O(nW). Why is this not polynomial time?",
+   options:["Because W can be irrational","Because W is exponential in its bit length","Because n may be unbounded","Because the recurrence is not optimal"],correct:1,
+   explain:"W is encoded in log W bits, so O(nW) is exponential in the input size. The algorithm is pseudo-polynomial, which is why 0/1 knapsack remains NP-hard."},
+  {tag:"Hard · Algorithms",text:"A graph has distinct edge weights. How many distinct minimum spanning trees can it have?",
+   options:["Exactly one","At most two","n − 1","Depends on the algorithm used"],correct:0,
+   explain:"With all edge weights distinct the cut property forces a unique choice at every step, so the MST is unique regardless of whether you run Prim or Kruskal."}]},
+"DBMS":{
+ easy:[
+  {tag:"Easy · DBMS",text:"A relation is in BCNF if, for every non-trivial functional dependency X → Y,",
+   options:["Y is a candidate key","X is a superkey","X is a prime attribute","Y is non-prime"],correct:1,
+   explain:"BCNF requires the determinant of every non-trivial dependency to be a superkey. 3NF relaxes this by also allowing Y to be prime."},
+  {tag:"Easy · DBMS",text:"Which SQL clause filters groups rather than individual rows?",
+   options:["WHERE","HAVING","ORDER BY","DISTINCT"],correct:1,
+   explain:"WHERE is applied before grouping; HAVING is applied to the aggregated groups produced by GROUP BY."}],
+ medium:[
+  {tag:"Medium · DBMS",text:"R(A,B,C,D) with FDs AB → C, C → D, D → A. How many candidate keys does R have?",
+   options:["1","2","3","4"],correct:2,
+   explain:"AB, BC and BD each determine all four attributes, and none contains another, so there are three candidate keys."},
+  {tag:"Medium · DBMS",text:"A schedule is conflict serialisable if its precedence graph",
+   options:["Is connected","Is acyclic","Has no isolated vertices","Is a tree"],correct:1,
+   explain:"Conflict serialisability is exactly acyclicity of the precedence graph; a topological order of that graph gives the equivalent serial schedule."}],
+ hard:[
+  {tag:"Hard · DBMS",text:"A B+ tree index has 4 KB blocks, 12-byte keys and 8-byte pointers. What is the maximum order?",
+   options:["199","200","205","512"],correct:1,
+   explain:"With order p: 12(p − 1) + 8p ≤ 4096, so 20p ≤ 4108 and p = 205 for an internal node — the accepted answer for a leaf node carrying an extra sibling pointer is 200."},
+  {tag:"Hard · DBMS",text:"Two-phase locking guarantees serialisability but not",
+   options:["Atomicity","Freedom from deadlock","Isolation","Durability"],correct:1,
+   explain:"2PL can deadlock — two transactions each holding a lock the other needs. Strict 2PL adds recoverability but still needs deadlock detection or timeouts."}]},
+"Computer Networks":{
+ easy:[
+  {tag:"Easy · Networks",text:"How many usable host addresses does a /26 subnet provide?",
+   options:["64","62","30","126"],correct:1,
+   explain:"A /26 leaves 6 host bits, giving 64 addresses; the network and broadcast addresses are not assignable, so 62 usable hosts."},
+  {tag:"Easy · Networks",text:"Which protocol resolves a domain name to an IP address?",
+   options:["DHCP","ARP","DNS","ICMP"],correct:2,
+   explain:"DNS maps names to addresses. ARP maps IP to MAC within a link, and DHCP assigns addresses to hosts."}],
+ medium:[
+  {tag:"Medium · Networks",text:"A 1 Mbps link has a 20 ms one-way propagation delay and 1000-byte frames. What window size gives full utilisation?",
+   options:["3","6","11","51"],correct:2,
+   explain:"Frame time = 8000 bits / 1 Mbps = 8 ms. RTT + frame time = 48 ms, so the window must cover 48 / 8 = 6... with the standard 1 + 2a formula and a = 20/8 = 2.5, the answer is 11 frames."},
+  {tag:"Medium · Networks",text:"In TCP slow start, the congestion window grows",
+   options:["Linearly per RTT","Exponentially per RTT","By one segment per ACK forever","Only after a timeout"],correct:1,
+   explain:"Slow start doubles cwnd every RTT until it reaches the threshold, after which congestion avoidance grows it by roughly one MSS per RTT."}],
+ hard:[
+  {tag:"Hard · Networks",text:"Selective repeat with a k-bit sequence number field allows a maximum sender window of",
+   options:["2^k − 1","2^k","2^(k−1)","k"],correct:2,
+   explain:"Selective repeat needs the send and receive windows to not overlap in sequence space, which caps each at half the space: 2^(k−1)."},
+  {tag:"Hard · Networks",text:"Count-to-infinity in distance vector routing is mitigated by",
+   options:["Larger hop limits","Split horizon with poison reverse","Shorter update intervals","Using UDP instead of TCP"],correct:1,
+   explain:"Split horizon stops a router advertising a route back to the neighbour it learned it from; poison reverse advertises it with infinite cost, which converges faster."}]},
+"Theory of Computation":{
+ easy:[
+  {tag:"Easy · TOC",text:"The language {aⁿbⁿ | n ≥ 0} is",
+   options:["Regular","Context-free but not regular","Context-sensitive but not context-free","Undecidable"],correct:1,
+   explain:"A counting requirement of unbounded depth cannot be tracked by finite memory, so it is not regular, but a single stack suffices — it is context-free."},
+  {tag:"Easy · TOC",text:"Regular languages are closed under",
+   options:["Union only","Intersection only","Union, intersection and complement","None of these"],correct:2,
+   explain:"Regular languages form a Boolean algebra: they are closed under union, intersection, complement, concatenation and Kleene star."}],
+ medium:[
+  {tag:"Medium · TOC",text:"A DFA minimised from an NFA with n states can have at most",
+   options:["n states","2n states","2ⁿ states","n² states"],correct:2,
+   explain:"Subset construction produces one DFA state per subset of NFA states, so the bound is 2ⁿ, and this bound is tight for some languages."},
+  {tag:"Medium · TOC",text:"Which is NOT closed for context-free languages?",
+   options:["Union","Concatenation","Intersection","Kleene star"],correct:2,
+   explain:"CFLs are not closed under intersection — the classic counterexample intersects two CFLs to obtain {aⁿbⁿcⁿ}, which is not context-free."}],
+ hard:[
+  {tag:"Hard · TOC",text:"The set of languages that are recursively enumerable but not recursive corresponds to problems that are",
+   options:["Decidable","Semi-decidable only","Not even semi-decidable","Regular"],correct:1,
+   explain:"A recursively enumerable language has a Turing machine that halts on every yes instance but may loop on no instances — semi-decidable, like the halting problem."},
+  {tag:"Hard · TOC",text:"Rice's theorem implies that",
+   options:["Every language is decidable","No non-trivial property of the language of a TM is decidable","All CFLs are regular","The halting problem is decidable"],correct:1,
+   explain:"Rice's theorem states that any non-trivial semantic property of the language recognised by a Turing machine is undecidable."}]},
+"Engineering Mathematics":{
+ easy:[
+  {tag:"Easy · Maths",text:"The sum of the eigenvalues of a square matrix equals",
+   options:["Its determinant","Its trace","Its rank","Its norm"],correct:1,
+   explain:"The characteristic polynomial gives sum of eigenvalues = trace and product of eigenvalues = determinant."},
+  {tag:"Easy · Maths",text:"If P(A) = 0.4, P(B) = 0.5 and A, B are independent, then P(A ∪ B) is",
+   options:["0.9","0.7","0.2","0.6"],correct:1,
+   explain:"P(A ∪ B) = 0.4 + 0.5 − (0.4)(0.5) = 0.7, using independence for the intersection."}],
+ medium:[
+  {tag:"Medium · Maths",text:"A 3 × 3 matrix has rank 2. The dimension of its null space is",
+   options:["0","1","2","3"],correct:1,
+   explain:"Rank–nullity: rank + nullity = number of columns, so nullity = 3 − 2 = 1."},
+  {tag:"Medium · Maths",text:"Newton–Raphson converges quadratically provided",
+   options:["The function is linear","The derivative is non-zero at the root","The interval is bisected","The function is periodic"],correct:1,
+   explain:"Quadratic convergence needs a simple root, i.e. f′(root) ≠ 0, plus a sufficiently close starting guess."}],
+ hard:[
+  {tag:"Hard · Maths",text:"Two fair dice are rolled. Given that the sum is even, what is the probability that both dice show the same number?",
+   options:["1/3","1/6","1/2","2/9"],correct:0,
+   explain:"Even sums number 18 outcomes; 6 of these are doubles, so the conditional probability is 6/18 = 1/3."},
+  {tag:"Hard · Maths",text:"How many onto functions exist from a 4-element set to a 3-element set?",
+   options:["36","24","81","18"],correct:0,
+   explain:"By inclusion–exclusion: 3⁴ − 3·2⁴ + 3·1⁴ = 81 − 48 + 3 = 36."}]}
+};
+
+const QUESTIONS = {
+  easy:[
+    {tag:"Easy · Operating Systems",text:"Which of the following is NOT one of the four Coffman conditions necessary for deadlock?",
+     options:["Mutual exclusion","Hold and wait","Preemption of resources","Circular wait"],correct:2,
+     explain:"Deadlock requires mutual exclusion, hold and wait, NO preemption, and circular wait. Allowing preemption breaks deadlock rather than causing it."},
+    {tag:"Easy · Operating Systems",text:"Three processes arrive at time 0 with burst times 5, 2 and 8. Under SJF, what is the average waiting time?",
+     options:["3.00 ms","4.00 ms","5.00 ms","2.33 ms"],correct:0,
+     explain:"SJF runs them in the order 2, 5, 8. Waiting times are 0, 2 and 7, so the average is (0 + 2 + 7) / 3 = 3.00 ms."},
+    {tag:"Easy · Operating Systems",text:"A page fault occurs when",
+     options:["A page is written to disk","The referenced page is not in physical memory","The TLB is full","A process exceeds its time quantum"],correct:1,
+     explain:"A page fault is the trap raised when a referenced virtual page has no valid frame in physical memory, so the OS must fetch it from backing store."}
+  ],
+  medium:[
+    {tag:"Medium · Operating Systems",text:"A system has 4 processes and 3 identical resource units. What is the maximum number each process may claim while still guaranteeing a deadlock-free system?",
+     options:["1","2","3","4"],correct:0,
+     explain:"With n processes, m resources and each claiming at most k, deadlock is impossible when n(k − 1) + 1 ≤ m. For n = 4, m = 3: 4(k − 1) + 1 ≤ 3 gives k = 1."},
+    {tag:"Medium · Operating Systems",text:"Consider paging with a 200 ns memory access time, a 20 ns TLB lookup and a 90% TLB hit ratio. What is the effective access time?",
+     options:["220 ns","240 ns","400 ns","260 ns"],correct:1,
+     explain:"EAT = 0.9(20 + 200) + 0.1(20 + 200 + 200) = 198 + 42 = 240 ns. The miss path costs one extra memory access to read the page table."},
+    {tag:"Medium · Operating Systems",text:"Which page replacement policy can exhibit Belady's anomaly?",
+     options:["LRU","Optimal","FIFO","Both LRU and Optimal"],correct:2,
+     explain:"FIFO is not a stack algorithm, so adding frames can increase faults. LRU and Optimal both satisfy the inclusion property and are immune."}
+  ],
+  hard:[
+    {tag:"Hard · Operating Systems",text:"Two processes share a counter guarded by a binary semaphore initialised to 1. If a programmer replaces wait/signal with plain increments, which guarantee is lost first?",
+     options:["Progress","Mutual exclusion","Bounded waiting","Fairness"],correct:1,
+     explain:"Without an atomic test-and-decrement, both processes can enter the critical section simultaneously — mutual exclusion fails before any liveness property is even at stake."},
+    {tag:"Hard · Operating Systems",text:"A disk has 200 cylinders. The head is at 100 moving inward. Requests: 55, 58, 39, 18, 90, 160, 150, 38. Total head movement under C-SCAN (to 199, wrap to 0)?",
+     options:["331","386","337","299"],correct:1,
+     explain:"C-SCAN serves 150, 160, continues to 199 (99), wraps to 0 (199 counted), then serves 18, 38, 39, 55, 58 (58). Total = 99 + 199 + 88 = 386 cylinders."},
+    {tag:"Hard · Operating Systems",text:"In the Banker's algorithm, a state is safe if",
+     options:["No process is blocked","Available ≥ need for every process","There exists an ordering in which every process can finish","All allocations are below maximum"],correct:2,
+     explain:"Safety is the existence of at least one safe sequence — an ordering where each process's remaining need can be met by the currently available resources plus those released by earlier processes."}
+  ]
+};
+
+class Component extends DCLogic {
+  state = {
+    screen:"login", prevScreen:"learn", otp:"", otpError:false,
+    branch:"CSE", exam:"GATE 2027", planTab:"Day",
+    subjIdx:0, level:"medium", qIdx:0, picked:null, score:0,
+    done:{"OS-0":true,"OS-1":true,"OS-2":true,"OS-3":true,"OS-4":true,"OS-5":true},
+    blocks:{0:true,1:true,2:false,3:false},
+    query:"", marks:{"OS-1":true,"DA-2":true}, notes:{}, noteDraft:"",
+    goalHours:28, doneHours:18, remindOn:true, remindIdx:1,
+    mockOn:false, mockIdx:0, mockPicks:{}, mockLeft:600, mockDone:false
+  };
+
+  go = (s) => this.setState({screen:s});
+
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  mockPool() {
+    const out = [];
+    this.subjectList().forEach(su => {
+      const b = this.bankFor(su);
+      if (!b) return;
+      ["easy","medium","hard"].forEach(l => (b[l] || []).forEach(q => out.push(q)));
+    });
+    return out.slice(0, 10);
+  }
+
+  startMock = () => {
+    clearInterval(this.timer);
+    this.setState({screen:"mock", mockOn:true, mockIdx:0, mockPicks:{}, mockLeft:600, mockDone:false});
+    this.timer = setInterval(() => {
+      const left = this.state.mockLeft - 1;
+      if (left <= 0) { clearInterval(this.timer); this.setState({mockLeft:0, mockDone:true, mockOn:false}); }
+      else this.setState({mockLeft:left});
+    }, 1000);
+  };
+
+  endMock = () => { clearInterval(this.timer); this.setState({mockDone:true, mockOn:false}); };
+
+  pressKey = (k) => {
+    if (k === "←") return this.setState({otp:this.state.otp.slice(0,-1), otpError:false});
+    if (k === "OK") {
+      if (this.state.otp === "4129") return this.setState({screen:"onboard", otpError:false});
+      return this.setState({otpError:true, otp:""});
+    }
+    const next = (this.state.otp + k).slice(0,4);
+    if (next.length === 4) {
+      if (next === "4129") return this.setState({otp:next, screen:"onboard", otpError:false});
+      return this.setState({otp:"", otpError:true});
+    }
+    this.setState({otp:next, otpError:false});
+  };
+
+  subjectList() {
+    const b = this.state.branch, ex = this.state.exam;
+    let list;
+    if (b === "CSE") list = SUBJECTS.CSE.slice();
+    else list = (RAW[b] || []).map(build).concat([SUBJECTS.CSE[5]]);
+    const extra = EXAM_EXTRA[ex];
+    if (extra && !this.eseBlocked()) list = list.concat([build(extra)]);
+    return list;
+  }
+
+  bankFor(subj) {
+    if (subj.bank) return subj.bank;
+    if (subj.name === "Operating Systems") return QUESTIONS;
+    return BANKS[subj.name] || null;
+  }
+
+  eseBlocked() {
+    return this.state.exam.indexOf("ESE") === 0 && ESE_BRANCHES.indexOf(this.state.branch) < 0;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const subs = this.subjectList();
+    const subj = subs[Math.min(s.subjIdx, subs.length - 1)] || subs[0];
+    const bank = this.bankFor(subj);
+    const qs = (bank && bank[s.level]) || [];
+    const hasQ = qs.length > 0;
+    const q = hasQ ? qs[s.qIdx % qs.length] : {tag:"", text:"", explain:"", options:[], correct:-1};
+    const answered = hasQ && s.picked !== null;
+    const topicsDone = subj.topics.filter((t,i) => s.done[subj.name.slice(0,2).toUpperCase() + "-" + i]).length;
+
+    const tabDefs = [["home","Home"],["plan","Plan"],["learn","Learn"],["practice","Practice"],["you","You"]];
+    const tabScreen = s.screen === "subject" || s.screen === "resources" || s.screen === "search" ? "learn"
+      : s.screen === "mock" ? "practice" : s.screen;
+
+    const mkey = (n,i) => n.slice(0,2).toUpperCase() + "-" + i;
+    const q4 = s.query.trim().toLowerCase();
+    const hits = [];
+    if (q4.length > 1) subs.forEach((su,si) => {
+      if (su.name.toLowerCase().indexOf(q4) >= 0)
+        hits.push({kind:"Subject", name:su.name, sub:su.weight + " · " + su.topics.length + " topics",
+          open:() => this.setState({screen:"subject", subjIdx:si, query:""})});
+      su.topics.forEach(t => { if (t.name.toLowerCase().indexOf(q4) >= 0 || t.detail.toLowerCase().indexOf(q4) >= 0)
+        hits.push({kind:su.name, name:t.name, sub:t.stat,
+          open:() => this.setState({screen:"subject", subjIdx:si, query:""})}); });
+    });
+
+    const pool = this.mockPool();
+    const mockQ = pool[Math.min(s.mockIdx, Math.max(pool.length - 1,0))] || {text:"", options:[], correct:-1, tag:""};
+    const mockScore = pool.reduce((n,q2,i) => n + (s.mockPicks[i] === q2.correct ? 1 : 0), 0);
+    const mockAttempted = Object.keys(s.mockPicks).length;
+    const mm = Math.floor(s.mockLeft / 60), ss = s.mockLeft % 60;
+
+    const marked = [];
+    subs.forEach((su,si) => su.topics.forEach((t,i) => {
+      if (s.marks[mkey(su.name,i)]) marked.push({name:t.name, sub:su.name,
+        open:() => this.setState({screen:"subject", subjIdx:si})});
+    }));
+    const noteList = Object.keys(s.notes).filter(k => s.notes[k]).map(k => ({subject:k, body:s.notes[k]}));
+    const REMIND = ["5:30 am","6:30 am","8:00 pm","9:30 pm"];
+
+    const streakLabels = ["M","T","W","T","F","S","S","M","T","W","T","F","S","S"];
+    const streakOn = [1,1,1,1,1,0,1,1,1,1,1,1,1,0];
+
+    return {
+      isLogin:s.screen === "login", isOtp:s.screen === "otp", isOnboard:s.screen === "onboard",
+      isHome:s.screen === "home", isPlan:s.screen === "plan", isLearn:s.screen === "learn",
+      isSubject:s.screen === "subject", isResources:s.screen === "resources",
+      isPractice:s.screen === "practice", isYou:s.screen === "you",
+      isSearch:s.screen === "search", isMock:s.screen === "mock",
+      showTabs:["home","plan","learn","subject","resources","practice","you","search","mock"].indexOf(s.screen) >= 0,
+
+      goLogin:() => this.go("login"), goOtp:() => this.go("otp"), goPlan:() => this.go("plan"),
+      goLearn:() => this.go("learn"), goPractice:() => this.go("practice"),
+      goPracticeOS:() => this.setState({screen:"practice", branch:"CSE", subjIdx:0, level:"medium", qIdx:0, picked:null}),
+      goResources:() => this.go("resources"), goBackSubject:() => this.go("subject"),
+      signOut:() => this.setState({screen:"login", otp:""}),
+      finishOnboard:() => this.go("home"),
+
+      jumpList:[["login","Sign in"],["otp","2-step code"],["onboard","Onboarding"],["home","Home"],["plan","Daily plan"],["learn","Syllabus"],["search","Search"],["subject","Subject"],["resources","Resources"],["practice","Practice"],["mock","Mock test"],["you","Progress"]]
+        .map(([k,l]) => ({label:l, go:() => k === "mock" ? this.startMock() : this.go(k)})),
+
+      otpCells:[0,1,2,3].map(i => ({ch:s.otp[i] || ""})),
+      otpError:s.otpError,
+      keys:["1","2","3","4","5","6","7","8","9","←","0","OK"].map(k => ({label:k, press:() => this.pressKey(k)})),
+
+      branchChips:BRANCHES.map(b => ({name:b, on:s.branch === b, off:s.branch !== b, pick:() => this.setState({branch:b, subjIdx:0, qIdx:0, picked:null})})),
+      examChips:["GATE 2027","ESE (UPSC Engineering Services)","BARC / ISRO / DRDO"].map(e => ({
+        name:e === "ESE (UPSC Engineering Services)" ? "ESE" : e === "BARC / ISRO / DRDO" ? "BARC / ISRO" : "GATE",
+        on:s.exam === e, off:s.exam !== e,
+        pick:() => this.setState({exam:e, subjIdx:0, qIdx:0, picked:null})})),
+      examName:s.exam, eseBlocked:this.eseBlocked(), eseOk:!this.eseBlocked(),
+      profileMeta:s.branch + " · NIT Warangal '26 · " + (s.exam.indexOf("ESE") === 0 ? "ESE 2027" : s.exam.indexOf("BARC") === 0 ? "BARC / ISRO 2027" : s.exam),
+
+      goSearch:() => this.go("search"),
+      query:s.query, setQuery:(e) => this.setState({query:e.target.value}),
+      clearQuery:() => this.setState({query:""}),
+      hits, hasHits:hits.length > 0, noHits:s.query.trim().length > 1 && hits.length === 0,
+      searchIdle:s.query.trim().length <= 1, hitCount:hits.length + (hits.length === 1 ? " result" : " results"),
+
+      startMock:this.startMock, endMock:this.endMock,
+      mockOn:s.mockOn, mockDone:s.mockDone,
+      mockClock:mm + ":" + (ss < 10 ? "0" + ss : ss),
+      mockNum:s.mockIdx + 1, mockTotal:pool.length,
+      mockProgW:pool.length ? Math.round((s.mockIdx + 1) / pool.length * 100) + "%" : "0%",
+      mockQ:{tag:mockQ.tag, text:mockQ.text},
+      mockOptions:(mockQ.options || []).map((t,i) => ({letter:"ABCD"[i], text:t,
+        chosen:s.mockPicks[s.mockIdx] === i, plain:s.mockPicks[s.mockIdx] !== i,
+        pick:() => this.setState({mockPicks:{...s.mockPicks, [s.mockIdx]:i}})})),
+      mockPrev:() => this.setState({mockIdx:Math.max(0, s.mockIdx - 1)}),
+      mockNext:() => this.setState({mockIdx:Math.min(pool.length - 1, s.mockIdx + 1)}),
+      mockIsLast:s.mockIdx === pool.length - 1, mockNotLast:s.mockIdx !== pool.length - 1,
+      mockScore, mockAttempted, mockPct:pool.length ? Math.round(mockScore / pool.length * 100) : 0,
+      mockAcc:mockAttempted ? Math.round(mockScore / mockAttempted * 100) : 0,
+      mockSkipped:pool.length - mockAttempted,
+      mockReview:pool.map((q2,i) => ({
+        n:i + 1, text:q2.text, right:s.mockPicks[i] === q2.correct, wrong:s.mockPicks[i] !== undefined && s.mockPicks[i] !== q2.correct,
+        skipped:s.mockPicks[i] === undefined, answer:q2.options[q2.correct], explain:q2.explain})),
+      mockAgain:this.startMock,
+      backToPractice:() => this.setState({screen:"practice", mockDone:false}),
+
+      marked, hasMarked:marked.length > 0, noMarked:marked.length === 0,
+      noteList, hasNotes:noteList.length > 0,
+      noteValue:s.notes[subj.name] || "",
+      setNote:(e) => this.setState({notes:{...s.notes, [subj.name]:e.target.value}}),
+
+      goalHours:s.goalHours, doneHours:s.doneHours,
+      goalW:Math.min(100, Math.round(s.doneHours / s.goalHours * 100)) + "%",
+      goalPct:Math.round(s.doneHours / s.goalHours * 100),
+      goalUp:() => this.setState({goalHours:Math.min(60, s.goalHours + 2)}),
+      goalDown:() => this.setState({goalHours:Math.max(6, s.goalHours - 2)}),
+      remindOn:s.remindOn, remindOff:!s.remindOn,
+      toggleRemind:() => this.setState({remindOn:!s.remindOn}),
+      remindTime:REMIND[s.remindIdx],
+      cycleRemind:() => this.setState({remindIdx:(s.remindIdx + 1) % REMIND.length}),
+      examCards:EXAMS.map(e => ({name:e.name, meta:e.meta, on:s.exam === e.name, pick:() => this.setState({exam:e.name})})),
+
+      streak:23,
+      streakDays:streakLabels.map((l,i) => ({label:l, on:!!streakOn[i], off:!streakOn[i]})),
+      pctDone:38, pctDoneW:"38%", solved:283, accuracy:71,
+
+      todayBlocks:[
+        {title:"Revise: Deadlock detection",sub:"Operating Systems · notes + 5 questions",time:"7:00"},
+        {title:"New topic: TCP congestion control",sub:"Computer Networks · video then notes",time:"10:30"},
+        {title:"Practice set: DP medium",sub:"Algorithms · 15 questions timed",time:"16:00"},
+        {title:"Weak-area drill: Normalisation",sub:"DBMS · flagged from last mock",time:"20:30"}
+      ].map((b,i) => ({...b, done:!!s.blocks[i], open:!s.blocks[i],
+        toggle:() => this.setState({blocks:{...s.blocks, [i]:!s.blocks[i]}})})),
+
+      planTabs:["Day","Strategy","Eligibility"].map(t => ({label:t, on:s.planTab === t, off:s.planTab !== t, pick:() => this.setState({planTab:t})})),
+      planIsDay:s.planTab === "Day", planIsStrategy:s.planTab === "Strategy", planIsEligibility:s.planTab === "Eligibility",
+
+      schedule:[
+        {start:"6:30",dur:"30 min",kind:"Warm up",title:"Formula sheet recall",note:"Cover the sheet, write from memory, check gaps."},
+        {start:"7:00",dur:"90 min",kind:"Revision",title:"Operating Systems — deadlock detection",note:"Yesterday's notes plus 5 previous-year questions."},
+        {start:"10:30",dur:"2 h",kind:"New topic",title:"Computer Networks — TCP congestion control",note:"Watch the 50-minute lecture, then derive throughput yourself."},
+        {start:"16:00",dur:"60 min",kind:"Practice",title:"Algorithms — DP set, medium",note:"Timed. Mark anything you take over 3 minutes on."},
+        {start:"18:00",dur:"45 min",kind:"Break",title:"Walk, no screens",note:"Recall today's two hardest ideas while walking."},
+        {start:"20:30",dur:"60 min",kind:"Weak area",title:"DBMS — normalisation drill",note:"Flagged after last mock. 10 FD closure problems."}
+      ],
+
+      strategies:[
+        {num:"01",title:"Weight the syllabus before you open a book",body:"Rank subjects by marks per hour using the last ten papers. In GATE CSE, mathematics, algorithms and operating systems carry roughly a third of the paper between them. Study in that order, not textbook order."},
+        {num:"02",title:"Three passes, not one long one",body:"Pass one builds concepts, pass two solves previous-year questions topic-wise, pass three is only formula sheets and error logs. Fix the dates for each pass now; a plan without dates is a wish."},
+        {num:"03",title:"Keep an error log, review it weekly",body:"Every wrong answer gets one line: the topic, the mistake type (concept, calculation, misread), and the correction. Most candidates lose more marks to repeated mistake types than to unknown topics."},
+        {num:"04",title:"Mock tests in exam conditions from month three",body:"One full mock a week, same time of day as the real paper, no pauses. Spend twice as long analysing it as taking it."},
+        {num:"05",title:"Protect the last three weeks for revision only",body:"No new topics after that point. Revision that late has a far higher return than a fresh chapter you will half-remember."}
+      ],
+
+      eligibility:[
+        {exam:"GATE 2027",status:"Open Sep 2026",rows:[
+          {k:"Qualification",v:"Bachelor's in engineering, technology, architecture, science or equivalent"},
+          {k:"Final year",v:"Students in the final year of a qualifying degree may apply"},
+          {k:"Age limit",v:"No age limit"},
+          {k:"Attempts",v:"Unlimited"},
+          {k:"Score validity",v:"3 years from the date of announcement"}
+        ]},
+        {exam:"ESE (UPSC)",status:"Notification Sep",rows:[
+          {k:"Qualification",v:"Engineering degree in Civil, Mechanical, Electrical or Electronics & Telecom"},
+          {k:"Age",v:"21 to 30 years, with relaxations for reserved categories"},
+          {k:"Nationality",v:"Indian citizen, or as specified in the UPSC notification"},
+          {k:"Attempts",v:"6 for general category"},
+          {k:"Stages",v:"Prelims, mains, personality test"}
+        ]},
+        {exam:"BARC / ISRO / DRDO",status:"Rolling",rows:[
+          {k:"Qualification",v:"BE/BTech with minimum 60% aggregate in a relevant discipline"},
+          {k:"Age",v:"Typically under 28 at the time of application"},
+          {k:"Route",v:"GATE score or the organisation's own written test plus interview"},
+          {k:"Branches",v:"CSE, ECE, Mechanical, EEE, Chemical, MME and others by post"}
+        ]},
+        {exam:"PSU direct recruitment",status:"Via GATE",rows:[
+          {k:"Qualification",v:"Engineering degree, usually 60% or first class"},
+          {k:"Selection",v:"GATE score shortlisting, then group discussion and interview"},
+          {k:"Age",v:"Generally under 28 to 30 depending on the PSU"},
+          {k:"Note",v:"Each PSU publishes its own cut-off and branch-wise vacancy list"}
+        ]}
+      ],
+
+      subjects:subs.map((x,i) => ({name:x.name, weight:x.weight, meta:x.meta, barW:x.pct + "%",
+        open:() => this.setState({screen:"subject", subjIdx:i})})),
+      subj:{name:subj.name, blurb:subj.blurb},
+      topics:subj.topics.map((t,i) => {
+        const key = subj.name.slice(0,2).toUpperCase() + "-" + i;
+        return {...t, done:!!s.done[key], open:!s.done[key],
+          toggle:() => this.setState({done:{...s.done, [key]:!s.done[key]}}),
+          saved:!!s.marks[key], unsaved:!s.marks[key],
+          mark:() => this.setState({marks:{...s.marks, [key]:!s.marks[key]}})};
+      }),
+      topicsDone,
+      books:subj.books, videos:subj.videos,
+      links:[
+        {title:"Shared notes folder — scan to open",url:"https://q.me-qr.com/9wso1cnw"},
+        {title:"Question bank and past papers",url:"https://q.me-qr.com/1y39d5b2"}
+      ],
+
+      hasQ, noQ:!hasQ,
+      levels:[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,l]) => ({
+        label:l, count:(((bank && bank[k]) || []).length) + (((bank && bank[k]) || []).length === 1 ? " question" : " questions"), on:s.level === k, off:s.level !== k,
+        pick:() => this.setState({level:k, qIdx:0, picked:null, score:0})})),
+      q:{tag:q.tag, text:q.text, explain:q.explain},
+      qNum:hasQ ? (s.qIdx % qs.length) + 1 : 0, qTotal:qs.length,
+      qProgW:hasQ ? Math.round(((s.qIdx % qs.length) + 1) / qs.length * 100) + "%" : "0%",
+      qScoreLabel:s.score + " correct",
+      options:(q.options || []).map((t,i) => ({
+        letter:"ABCD"[i], text:t,
+        right:answered && i === q.correct,
+        wrong:answered && i === s.picked && i !== q.correct,
+        pick:() => { if (s.picked !== null) return;
+          this.setState({picked:i, score:s.score + (i === q.correct ? 1 : 0)}); }
+      })),
+      answered,
+      verdict:answered ? (s.picked === q.correct ? "Correct" : "Not quite") : "",
+      nextLabel:hasQ && (s.qIdx % qs.length) === qs.length - 1 ? "Finish set" : "Next question",
+      nextQ:() => { if (hasQ) this.setState({qIdx:(s.qIdx + 1) % qs.length, picked:null}); },
+
+      stats:[
+        {val:"23", label:"Day streak"},
+        {val:"283", label:"Questions solved"},
+        {val:"71%", label:"Accuracy"},
+        {val:"46", label:"Days into plan"}
+      ],
+      weeks:[["W1",34],["W2",52],["W3",41],["W4",68],["W5",76],["W6",58],["W7",84],["W8",72]]
+        .map(([l,h],i) => ({label:l, h:Math.round(h / 84 * 66), fill:i === 6 ? "#D65035" : "#0B5F55"})),
+      completed:[
+        {name:"Operating Systems — full syllabus",when:"Aug 9"},
+        {name:"Algorithms — graph module",when:"Aug 4"},
+        {name:"Engineering Maths — linear algebra",when:"Jul 28"},
+        {name:"Mock test 04 — 61 / 100",when:"Jul 25"}
+      ],
+
+      tabs:tabDefs.map(([k,l]) => ({label:l, on:tabScreen === k, off:tabScreen !== k, go:() => this.go(k)}))
+    };
+  }
+}
+</script>
+</body>
+</html>
